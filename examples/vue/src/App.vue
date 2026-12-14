@@ -204,6 +204,10 @@ const themeList: Record<string, string> = {
   brick: "Brick",
   forge: "Forge",
   blocks: "Blocks",
+  segmented: "Segmented",
+  soft: "Soft",
+  cards: "Cards",
+  minimal: "Minimal",
 };
 
 const colorList: Record<string, string> = {

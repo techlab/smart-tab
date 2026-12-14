@@ -2,7 +2,7 @@ import { TabOptions } from './types';
 
 export const defaultOptions: TabOptions = {
     initialTab: 0, // Initial selected tab (0 = first tab)
-    theme: 'basic', // Theme name, ensure related CSS is included (basic|elite|pills|brick|forge|blocks)
+    theme: 'basic', // Theme name, ensure related CSS is included (basic|elite|pills|brick|forge|blocks|segmented|soft|cards|minimal)
     colorScheme: 'auto', // auto (system preference) | dark | light | none (no attribute applied)
     layout: 'horizontal', // Layout: horizontal | vertical
     justified: true, // Justify nav items across full width

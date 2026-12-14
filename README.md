@@ -69,7 +69,7 @@ npm install @smart-tab/extension-url-hash
 
 ## Themes & Color Presets
 
-- **Themes**: `basic` (default), `elite`, `pills`, `brick`, `forge`, `blocks`
+- **Themes**: `basic` (default), `elite`, `pills`, `brick`, `forge`, `blocks`, `segmented`, `soft`, `cards`, `minimal`
 - **Layouts**: `horizontal`, `vertical` (`justified: true | false`)
 - **Color Schemes**: `auto`, `dark`, `light`, `none`
 - **Color Presets**: `default`, `ocean`, `forest`, `violet`, `crimson`, `amber`, `indigo`, `slate`, `teal`, `purple`, `green`

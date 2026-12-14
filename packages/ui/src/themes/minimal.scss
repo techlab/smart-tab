@@ -1,0 +1,71 @@
+@use '../base/variables' as *;
+
+// Minimal theme (clean borderless ghost tabs with dot indicator)
+.st-theme-minimal {
+    border-color: transparent;
+    box-shadow: none;
+    background: transparent;
+
+    &>.st-nav {
+        background: transparent;
+        border-bottom: var(--st-border-width) solid var(--st-border);
+        gap: 12px;
+        padding: 0 4px;
+
+        .st-nav-item {
+            border-bottom: none;
+            padding: 10px 6px 12px;
+            color: var(--st-text-muted);
+            background: transparent;
+            gap: 8px;
+
+            &::before {
+                content: "";
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: transparent;
+                transition: var(--st-transition);
+                flex-shrink: 0;
+            }
+
+            &:hover:not(.disabled) {
+                color: var(--st-text);
+            }
+
+            &.active {
+                color: var(--st-primary);
+                font-weight: 600;
+
+                &::before {
+                    background: var(--st-primary);
+                    box-shadow: 0 0 0 3px var(--_st-primary-tint);
+                }
+            }
+        }
+    }
+
+    &>.st-panels {
+        background: transparent;
+        padding-left: 4px;
+        padding-right: 4px;
+
+        &>.st-panel {
+            background: transparent;
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+
+    // Vertical layout
+    &.st-layout-vertical>.st-nav {
+        border-right: var(--st-border-width) solid var(--st-border);
+        border-bottom: none;
+        gap: 4px;
+        padding: 4px 8px 4px 0;
+
+        .st-nav-item {
+            padding: 10px 12px;
+        }
+    }
+}

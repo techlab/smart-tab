@@ -1,0 +1,37 @@
+@use '../base/variables' as *;
+
+// Soft theme (modern tinted pill tabs)
+.st-theme-soft {
+    &>.st-nav {
+        background: var(--st-bg);
+        border-bottom: var(--st-border-width) solid var(--st-border);
+        padding: 10px 12px;
+        gap: 6px;
+
+        .st-nav-item {
+            border-radius: var(--st-radius);
+            border: none;
+            padding: 8px 16px;
+            color: var(--st-text-muted);
+
+            &:hover:not(.disabled):not(.active) {
+                color: var(--st-text);
+                background: var(--st-surface-2);
+            }
+
+            &.active {
+                color: var(--st-primary);
+                background: var(--_st-primary-tint-strong);
+                font-weight: 600;
+            }
+        }
+    }
+
+    // Vertical layout
+    &.st-layout-vertical>.st-nav {
+        border-right: var(--st-border-width) solid var(--st-border);
+        border-bottom: none;
+        padding: 10px;
+        gap: 6px;
+    }
+}
