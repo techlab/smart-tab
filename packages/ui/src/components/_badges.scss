@@ -1,0 +1,44 @@
+.st {
+    .st-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 4px 8px;
+        border-radius: var(--st-radius-lg);
+        background: var(--st-badge-default-bg, var(--st-surface-2));
+        color: var(--st-badge-default-text, var(--st-text));
+        border: 1px solid var(--st-badge-default-border, var(--st-border));
+    }
+
+    .st-badge-primary {
+        --st-badge-default-bg: var(--st-primary);
+        --st-badge-default-text: var(--st-on-primary);
+        --st-badge-default-border: var(--_st-primary-hover);
+    }
+
+    .st-badge-success {
+        --st-badge-default-bg: var(--st-success);
+        --st-badge-default-text: var(--st-on-status);
+        --st-badge-default-border: var(--st-success);
+    }
+
+    .st-badge-danger {
+        --st-badge-default-bg: var(--st-danger);
+        --st-badge-default-text: var(--st-on-status);
+        --st-badge-default-border: var(--st-danger);
+    }
+
+    .st-badge-warning {
+        --st-badge-default-bg: var(--st-warning);
+        --st-badge-default-text: var(--st-on-status);
+        --st-badge-default-border: var(--st-warning);
+    }
+
+    .st-badge-info {
+        --st-badge-default-bg: var(--st-info);
+        --st-badge-default-text: var(--st-on-status);
+        --st-badge-default-border: var(--st-info);
+    }
+}

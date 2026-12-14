@@ -1,0 +1,68 @@
+{
+    "name": "@smart-tab/core",
+    "version": "1.0.0",
+    "description": "Core logic for SmartTab - modern, framework-agnostic tab component",
+    "main": "dist/index.js",
+    "module": "dist/index.mjs",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch",
+        "test": "vitest run"
+    },
+    "keywords": [
+        "tab",
+        "tabs",
+        "tabpanel",
+        "tablist",
+        "navigation",
+        "user-interface",
+        "react",
+        "reactjs",
+        "react-tabs",
+        "vue",
+        "vuejs",
+        "vue-tabs",
+        "zero-dependencies",
+        "component",
+        "components",
+        "javascript",
+        "typescript"
+    ],
+    "author": {
+        "name": "Dipu Rajendran",
+        "email": "hello.techlab@gmail.com",
+        "url": "https://github.com/techlab"
+    },
+    "license": "MIT",
+    "devDependencies": {
+        "jsdom": "^25.0.0",
+        "tsup": "^8.0.0",
+        "typescript": "^5.0.0",
+        "vitest": "^3.0.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/techlab/smart-tab.git",
+        "directory": "packages/core"
+    },
+    "homepage": "https://techlaboratory.net/smart-tab",
+    "bugs": {
+        "url": "https://github.com/techlab/smart-tab/issues"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs",
+            "require": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ]
+}

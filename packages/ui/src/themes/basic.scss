@@ -1,0 +1,66 @@
+@use '../base/variables' as *;
+
+// Basic theme (default)
+.st-theme-basic {
+    &>.st-nav {
+        box-shadow: 0 2px 6px rgba(0, 0, 0, .05);
+
+        .st-nav-item {
+            position: relative;
+            border-bottom: none;
+
+            &::after {
+                content: "";
+                position: absolute;
+                pointer-events: none;
+                height: 2px;
+                width: 0;
+                left: 50%;
+                bottom: 0;
+                background: transparent;
+                transition: all .25s ease;
+                transform: translateX(-50%);
+            }
+
+            &:hover:not(.disabled) {
+                background: var(--st-surface);
+            }
+
+            &.active {
+                color: var(--st-primary);
+                background: var(--_st-primary-tint);
+
+                &::after {
+                    width: 100%;
+                    background: var(--st-primary);
+                }
+            }
+
+            &.disabled {
+                color: var(--st-text-disabled);
+            }
+        }
+    }
+
+    // Vertical layout
+    &.st-layout-vertical>.st-nav {
+        box-shadow: 2px 0 6px rgba(0, 0, 0, .05);
+
+        .st-nav-item {
+            &::after {
+                height: 0;
+                width: 3px;
+                top: 50%;
+                left: unset;
+                bottom: unset;
+                right: 0;
+                transform: translateY(-50%);
+            }
+
+            &.active::after {
+                height: 100%;
+                width: 3px;
+            }
+        }
+    }
+}

@@ -1,0 +1,75 @@
+{
+    "name": "@smart-tab/ui",
+    "version": "1.0.0",
+    "description": "Core styles and themes for SmartTab - framework-agnostic tab component",
+    "style": "dist/smarttab.css",
+    "main": "dist/smarttab.css",
+    "publishConfig": {
+        "access": "public"
+    },
+    "exports": {
+        ".": {
+            "import": "./dist/smarttab.css",
+            "style": "./dist/smarttab.css",
+            "default": "./dist/smarttab.css"
+        },
+        "./full": {
+            "import": "./dist/smarttab-full.css",
+            "style": "./dist/smarttab-full.css",
+            "default": "./dist/smarttab-full.css"
+        },
+        "./themes/*": {
+            "import": "./dist/themes/*.css",
+            "style": "./dist/themes/*.css",
+            "default": "./dist/themes/*.css"
+        }
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "sideEffects": [
+        "*.css"
+    ],
+    "scripts": {
+        "build:core": "sass src/core.scss dist/smarttab.css && postcss dist/smarttab.css -u autoprefixer cssnano -o dist/smarttab.min.css --no-map",
+        "build:full": "sass src/full.scss dist/smarttab-full.css && postcss dist/smarttab-full.css -u autoprefixer cssnano -o dist/smarttab-full.min.css --no-map",
+        "build:themes": "sass --load-path=src src/themes:dist/themes && postcss \"dist/themes/*.css\" !\"dist/themes/*.min.css\" -u autoprefixer cssnano --dir dist/themes --ext .min.css --no-map",
+        "build": "node build.mjs",
+        "dev": "sass --watch src/core.scss:dist/smarttab.css src/full.scss:dist/smarttab-full.css src/themes:dist/themes"
+    },
+    "keywords": [
+        "styles",
+        "css",
+        "scss",
+        "tab",
+        "tabs",
+        "tabpanel",
+        "tablist",
+        "navigation",
+        "user-interface"
+    ],
+    "author": {
+        "name": "Dipu Rajendran",
+        "email": "hello.techlab@gmail.com",
+        "url": "https://github.com/techlab"
+    },
+    "license": "MIT",
+    "devDependencies": {
+        "autoprefixer": "^10.5.0",
+        "cssnano": "^7.1.9",
+        "postcss": "^8.5.14",
+        "postcss-cli": "^11.0.1",
+        "sass": "^1.70.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/techlab/smart-tab.git",
+        "directory": "packages/ui"
+    },
+    "homepage": "https://techlaboratory.net/smart-tab",
+    "bugs": {
+        "url": "https://github.com/techlab/smart-tab/issues"
+    }
+}

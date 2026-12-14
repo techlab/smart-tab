@@ -1,0 +1,72 @@
+@use '../base/variables' as *;
+
+.st-layout-vertical {
+    display: grid;
+    grid-template-columns: 240px 1fr; // nav | content
+    grid-auto-rows: auto;
+    gap: 0;
+
+    @media screen and (max-width: $breakpoint-phone) {
+        grid-template-columns: 1fr;
+    }
+
+    &>.st-nav {
+        flex-shrink: 0;
+        border-right: var(--st-border-width) solid var(--st-border);
+        border-bottom: none;
+        flex-direction: column;
+        grid-column: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        position: sticky;
+        top: 0;
+        height: fit-content;
+
+        @media screen and (max-width: $breakpoint-phone) {
+            border-right: none;
+            border-bottom: var(--st-border-width) solid var(--st-border);
+            position: relative;
+        }
+
+        & .st-nav-item {
+            justify-content: flex-start;
+            text-align: left;
+            flex: unset !important;
+        }
+
+        &>.st-nav-scroll-btn {
+            width: 100%;
+
+            &:before {
+                transform: rotate(90deg);
+            }
+
+            &:first-child {
+                top: 0;
+                border-bottom: var(--st-border-width) solid var(--st-border);
+                left: auto;
+                border-right: none;
+            }
+
+            &:last-child {
+                bottom: 0;
+                border-top: var(--st-border-width) solid var(--st-border);
+                right: auto;
+                border-left: none;
+            }
+        }
+    }
+
+    &>.st-panels {
+        grid-column: 2;
+        min-width: 0;
+
+        @media screen and (max-width: $breakpoint-phone) {
+            grid-column: 1;
+        }
+    }
+
+    &>*:not(.st-nav):not(.st-panels) {
+        grid-column: 1 / -1;
+    }
+}

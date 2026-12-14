@@ -1,0 +1,172 @@
+@use '../base/variables' as *;
+
+// NAVIGATION
+.st {
+    &>.st-nav {
+        display: flex;
+        list-style: none;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        position: relative;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        background: var(--st-bg);
+        border-bottom: var(--st-border-width) solid var(--st-border);
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        &:hover {
+            &>.st-nav-scroll-btn {
+                opacity: .8;
+            }
+        }
+
+        @media screen and (max-width: $breakpoint-phone) {
+            flex-direction: column !important;
+            flex: 1 auto;
+            border-bottom: none;
+
+            &>.st-nav-item {
+                border-bottom: var(--st-border-width) solid var(--st-border);
+
+                &:last-child {
+                    border-bottom: none;
+                }
+            }
+        }
+
+        // NAV ITEM
+        & .st-nav-item {
+            display: flex;
+            position: relative;
+            list-style: none;
+            z-index: 1;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            color: var(--st-text-muted);
+            background: transparent;
+            text-decoration: none;
+            transition: var(--st-transition);
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            padding: var(--st-nav-padding);
+            gap: 8px;
+            font-weight: 500;
+
+            &:hover:not(.disabled),
+            &:active:not(.disabled),
+            &:focus {
+                text-decoration: none;
+                color: var(--st-text);
+            }
+
+            &:focus-visible {
+                outline: none;
+                box-shadow: inset 0 0 0 2px var(--_st-ring);
+                z-index: 10;
+            }
+
+            &::-moz-focus-inner {
+                border: 0;
+            }
+
+            // ── State classes ──
+            &.active {
+                color: var(--st-primary);
+                font-weight: 600;
+            }
+
+            &.error {
+                color: var(--st-on-status);
+                background: var(--st-danger);
+            }
+
+            &.warning {
+                color: var(--st-on-status);
+                background: var(--st-warning);
+            }
+
+            &.hidden {
+                display: none;
+                visibility: hidden;
+            }
+
+            &.disabled,
+            &:disabled {
+                color: var(--st-text-disabled);
+                opacity: var(--st-disabled-opacity);
+                pointer-events: none;
+                cursor: not-allowed;
+            }
+        }
+
+        // NAV SCROLL
+        &>.st-nav-scroll-btn {
+            display: flex;
+            width: 40px;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            color: var(--st-text);
+            padding: 0;
+            flex-shrink: 0;
+            position: sticky;
+            z-index: 20;
+            opacity: .5;
+            font-size: 2em;
+            transition: var(--st-transition);
+            background: var(--st-bg);
+
+            &:before {
+                content: ' ';
+                display: inline-block;
+                transition: transform 0.2s ease;
+            }
+
+            &:first-child {
+                left: 0;
+                border-right: var(--st-border-width) solid var(--st-border);
+
+                &:before {
+                    content: '\2039';
+                }
+            }
+
+            &:last-child {
+                right: 0;
+                border-left: var(--st-border-width) solid var(--st-border);
+
+                &:before {
+                    content: '\203A';
+                }
+            }
+
+            &:hover {
+                background: var(--st-surface-2);
+                color: var(--st-text);
+                opacity: 1;
+            }
+        }
+    }
+
+    // Justified navigation
+    &.st-justified {
+        &>.st-nav {
+            & .st-nav-item {
+                flex: 1 1 0;
+                text-align: center;
+            }
+        }
+    }
+}

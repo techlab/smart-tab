@@ -1,0 +1,69 @@
+{
+    "name": "@smart-tab/react",
+    "version": "1.0.0",
+    "description": "React bindings for SmartTab - modern, framework-agnostic tab component",
+    "main": "dist/index.js",
+    "module": "dist/index.mjs",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch"
+    },
+    "dependencies": {
+        "@smart-tab/core": "workspace:*"
+    },
+    "peerDependencies": {
+        "react": "^18.0.0"
+    },
+    "devDependencies": {
+        "@types/react": "^18.0.0",
+        "react": "^18.0.0",
+        "tsup": "^8.0.0",
+        "typescript": "^5.0.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/techlab/smart-tab.git",
+        "directory": "packages/adapters/react"
+    },
+    "license": "MIT",
+    "homepage": "https://techlaboratory.net/smart-tab",
+    "bugs": {
+        "url": "https://github.com/techlab/smart-tab/issues"
+    },
+    "author": {
+        "name": "Dipu Rajendran",
+        "email": "hello.techlab@gmail.com",
+        "url": "https://github.com/techlab"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs",
+            "require": "./dist/index.js"
+        }
+    },
+    "keywords": [
+        "tab",
+        "tabs",
+        "tabpanel",
+        "tablist",
+        "navigation",
+        "user-interface",
+        "react",
+        "reactjs",
+        "react-tabs",
+        "zero-dependencies",
+        "component",
+        "javascript",
+        "typescript"
+    ]
+}

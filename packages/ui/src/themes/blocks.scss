@@ -1,0 +1,28 @@
+@use '../base/variables' as *;
+
+// Blocks theme
+.st-theme-blocks {
+    &>.st-nav {
+        padding: 10px;
+        gap: 8px;
+        background: var(--st-bg);
+
+        .st-nav-item {
+            border-radius: var(--st-radius);
+            border: var(--st-border-width) solid var(--st-border);
+            background: var(--st-surface);
+
+            &:hover:not(.disabled):not(.active) {
+                border-color: var(--st-border-strong);
+                background: var(--st-surface-2);
+            }
+
+            &.active {
+                box-shadow: 0 4px 12px color-mix(in srgb, var(--st-primary) 28%, transparent);
+                color: var(--st-on-primary);
+                background: var(--st-primary);
+                border-color: var(--st-primary);
+            }
+        }
+    }
+}

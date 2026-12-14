@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartTab - Demo</title>
+  <meta name="description" content="SmartTab demo — themes, color presets, animations, dark mode, vertical & horizontal layouts">
+
+  <link href="./css/demo.css" rel="stylesheet" type="text/css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="demo-header">
+    <h1>SmartTab — Examples</h1>
+    <div class="header-right" id="demo-nav"></div>
+    <div class="header-right">
+      <div class="toggle-btn-group" role="group" aria-label="Color scheme">
+        <button class="header-btn" id="toggle-auto">⚡Auto</button>
+        <button class="header-btn" id="toggle-dark">🌙 Dark</button>
+        <button class="header-btn" id="toggle-light">☀️ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Controls bar -->
+  <div class="demo-controls tab-control-panel" data-tab-id="tab1,tab2">
+    <div class="demo-control-wrapper">
+      <div class="control-group">
+        <label class="control-label" for="theme-select">Theme:</label>
+        <select class="ctrl-select theme-select" id="theme-select"></select>
+      </div>
+
+      <div class="ctrl-divider"></div>
+
+      <div class="control-group">
+        <label class="control-label" for="transition-select">Animation:</label>
+        <select class="ctrl-select transition-select" id="transition-select"></select>
+      </div>
+
+      <div class="ctrl-divider"></div>
+
+      <div class="control-group">
+        <label class="control-label" for="justified-toggle">
+          <input type="checkbox" id="justified-toggle" checked /> Justified
+        </label>
+      </div>
+
+      <div class="ctrl-divider"></div>
+
+      <div class="control-group">
+        <span class="control-label">Color:</span>
+        <div class="btn-group" id="color-list"></div>
+      </div>
+
+      <div class="ctrl-divider"></div>
+
+      <div class="control-group">
+        <label class="control-label">External Controls:</label>
+        <div class="btn-group">
+          <button class="btn btn-prev">← Prev</button>
+          <button class="btn btn-next">Next →</button>
+          <button class="btn btn-reset">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Container -->
+  <div class="demo-body">
+
+    <!-- SECTION 1 — HORIZONTAL TABS -->
+    <div class="section-block">
+      <div class="section-label">Layout 01</div>
+      <div class="section-title">Horizontal Tabs</div>
+      <div class="section-desc">Flexible, accessible horizontal tabs with themes, presets, and animations.</div>
+
+      <div id="smarttab-1" class="st" data-layout="horizontal" data-theme="basic" data-initial-tab="0" role="region"
+        aria-label="Product Tabs">
+
+        <div class="st-toolbar st-toolbar-top">
+          <div class="st-toolbar-group">
+            <span class="st-badge st-badge-primary" id="tab-info-1"></span>
+          </div>
+          <div class="st-toolbar-group">
+            <button type="button" class="st-btn st-btn-sm st-btn-prev">← Prev</button>
+            <button type="button" class="st-btn st-btn-sm st-btn-next">Next →</button>
+            <button type="button" class="st-btn st-btn-sm st-btn-danger st-btn-reset">Reset</button>
+          </div>
+        </div>
+
+        <nav class="st-nav" role="tablist" aria-label="Product details">
+          <a class="st-nav-item" href="#st1-panel-1" role="tab" aria-controls="st1-panel-1">Customer Details</a>
+          <a class="st-nav-item" href="#st1-panel-2" role="tab" aria-controls="st1-panel-2">Product Details</a>
+          <a class="st-nav-item" href="#st1-panel-3" role="tab" aria-controls="st1-panel-3">Shipping Details</a>
+          <a class="st-nav-item" href="#st1-panel-4" role="tab" aria-controls="st1-panel-4">Confirm Order</a>
+        </nav>
+
+        <div class="st-panels">
+          <section class="st-panel" id="st1-panel-1" role="tabpanel">
+            <div class="st-title">Customer Details</div>
+            <div class="st-desc">Review and manage customer contact and billing information.</div>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
+          </section>
+          <section class="st-panel" id="st1-panel-2" role="tabpanel">
+            <div class="st-title">Product Details</div>
+            <div class="st-desc">Inspect item specifications, SKUs, and quantities.</div>
+            <p>Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta.</p>
+          </section>
+          <section class="st-panel" id="st1-panel-3" role="tabpanel">
+            <div class="st-title">Shipping Details</div>
+            <div class="st-desc">Choose carrier speed and delivery instructions.</div>
+            <p>Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+          </section>
+          <section class="st-panel" id="st1-panel-4" role="tabpanel">
+            <div class="st-title">Confirm Order</div>
+            <div class="st-desc">Final summary before submitting your order.</div>
+            <p>Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 — VERTICAL TABS -->
+    <div class="section-block">
+      <div class="section-label">Layout 02</div>
+      <div class="section-title">Vertical Tabs</div>
+      <div class="section-desc">Sidebar navigation layout with sticky tab rail and responsive mobile stacking.</div>
+
+      <div id="smarttab-2" class="st" data-layout="vertical" data-theme="elite" data-initial-tab="0" role="region"
+        aria-label="Settings Tabs">
+
+        <div class="st-toolbar st-toolbar-top">
+          <div class="st-toolbar-group">
+            <span class="st-badge st-badge-info" id="tab-info-2"></span>
+          </div>
+          <div class="st-toolbar-group">
+            <button type="button" class="st-btn st-btn-sm st-btn-prev">← Prev</button>
+            <button type="button" class="st-btn st-btn-sm st-btn-next">Next →</button>
+          </div>
+        </div>
+
+        <nav class="st-nav" role="tablist" aria-label="Settings sections">
+          <a class="st-nav-item" href="#st2-panel-1" role="tab" aria-controls="st2-panel-1">General</a>
+          <a class="st-nav-item" href="#st2-panel-2" role="tab" aria-controls="st2-panel-2">Appearance</a>
+          <a class="st-nav-item" href="#st2-panel-3" role="tab" aria-controls="st2-panel-3">Notifications</a>
+          <a class="st-nav-item" href="#st2-panel-4" role="tab" aria-controls="st2-panel-4">Security</a>
+        </nav>
+
+        <div class="st-panels">
+          <section class="st-panel" id="st2-panel-1" role="tabpanel">
+            <div class="st-title">General Settings</div>
+            <div class="st-desc">Configure workspace name, language, and regional preferences.</div>
+            <p>Manage your core workspace settings and default locale options.</p>
+          </section>
+          <section class="st-panel" id="st2-panel-2" role="tabpanel">
+            <div class="st-title">Appearance</div>
+            <div class="st-desc">Switch between light and dark color schemes and pick a color preset.</div>
+            <p>SmartTab supports light, dark, and automatic OS color scheme switching out of the box.</p>
+          </section>
+          <section class="st-panel" id="st2-panel-3" role="tabpanel">
+            <div class="st-title">Notifications</div>
+            <div class="st-desc">Choose how and when you receive alerts.</div>
+            <p>Fine-tune email digests, mentions, and browser notifications.</p>
+          </section>
+          <section class="st-panel" id="st2-panel-4" role="tabpanel">
+            <div class="st-title">Security</div>
+            <div class="st-desc">Two-factor authentication and active session management.</div>
+            <p>Review active sessions and configure passkeys or authenticator apps.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module">
+    import '@smart-tab/ui/full';
+    import { SmartTab } from '@smart-tab/core';
+
+    window.activeTheme = 'basic';
+    window.activeTransition = 'slideHorizontal';
+    window.activeColor = '';
+
+    window.tab1 = new SmartTab('#smarttab-1', {
+      transition: {
+        effect: 'slideHorizontal',
+        speed: 400,
+      },
+    });
+
+    window.tab2 = new SmartTab('#smarttab-2', {
+      transition: {
+        effect: 'fade',
+        speed: 300,
+      },
+    });
+
+    function updateTabInfo(tabObj, args, elementId) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.textContent = `Tab ${args.tabIndex + 1} of ${tabObj.tabLength}`;
+      }
+    }
+
+    let i = 1;
+    while (typeof window['tab' + i] !== 'undefined') {
+      const tabObj = window['tab' + i];
+      const idx = i;
+      tabObj.on('showTab', (e) => {
+        updateTabInfo(tabObj, e.detail, 'tab-info-' + idx);
+      });
+      i++;
+    }
+
+    window.addEventListener('load', () => {
+      if (typeof initTabControls === 'function') {
+        initTabControls();
+      }
+    });
+  </script>
+
+  <script src="./js/demo.js"></script>
+  <script src="./js/tab-settings.js"></script>
+</body>
+
+</html>

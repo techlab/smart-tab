@@ -1,0 +1,73 @@
+@use '../base/variables' as *;
+
+// Elite theme
+.st-theme-elite {
+    border-color: var(--st-primary);
+
+    &>.st-nav {
+        background: var(--st-bg);
+        border-bottom: 1px solid var(--st-primary);
+        padding: 8px 8px 0;
+        gap: 4px;
+        overflow: visible;
+
+        .st-nav-item {
+            border: 1px solid transparent;
+            border-bottom-width: 0;
+            border-top-left-radius: var(--st-radius);
+            border-top-right-radius: var(--st-radius);
+
+            &.active {
+                color: var(--st-primary);
+                background: var(--st-surface);
+                border-color: var(--st-primary);
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    background: var(--st-surface);
+                    height: 2px;
+                    width: 100%;
+                    left: 0;
+                    bottom: -1px;
+                }
+            }
+        }
+
+        @media screen and (max-width: $breakpoint-phone) {
+            padding: 0;
+            gap: 0;
+
+            .st-nav-item.active::after {
+                display: none;
+            }
+        }
+    }
+
+    // Vertical layout
+    &.st-layout-vertical>.st-nav {
+        border-right: 1px solid var(--st-primary);
+        border-bottom: none;
+        padding: 8px 0 8px 8px;
+
+        .st-nav-item {
+            border-width: 1px 0 1px 1px;
+            border-top-left-radius: var(--st-radius);
+            border-bottom-left-radius: var(--st-radius);
+            border-top-right-radius: 0;
+
+            &.active {
+                border-color: var(--st-primary);
+
+                &::after {
+                    height: 100%;
+                    width: 2px;
+                    top: 0;
+                    left: auto;
+                    bottom: auto;
+                    right: -1px;
+                }
+            }
+        }
+    }
+}

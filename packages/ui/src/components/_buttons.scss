@@ -1,0 +1,71 @@
+.st {
+    .st-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: var(--st-btn-padding);
+        border-radius: var(--st-radius);
+        border: var(--st-border-width) solid var(--st-btn-default-border, var(--st-border));
+        background: var(--st-btn-default-bg, var(--st-surface-2));
+        color: var(--st-btn-default-text, var(--st-text));
+        transition: var(--st-transition);
+
+        &:hover {
+            box-shadow: 0 0 0 2px var(--st-surface-2);
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--_st-ring);
+        }
+
+        &:disabled,
+        &[disabled] {
+            opacity: 0.45;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    }
+
+    .st-btn-primary {
+        --st-btn-default-bg: var(--st-primary);
+        --st-btn-default-border: var(--st-primary);
+        --st-btn-default-text: var(--st-on-primary);
+    }
+
+    .st-btn-success {
+        --st-btn-default-bg: var(--st-success);
+        --st-btn-default-border: var(--st-success);
+        --st-btn-default-text: var(--st-on-status);
+    }
+
+    .st-btn-danger {
+        --st-btn-default-bg: var(--st-danger);
+        --st-btn-default-border: var(--st-danger);
+        --st-btn-default-text: var(--st-on-status);
+    }
+
+    .st-btn-warning {
+        --st-btn-default-bg: var(--st-warning);
+        --st-btn-default-border: var(--st-warning);
+        --st-btn-default-text: var(--st-on-status);
+    }
+
+    .st-btn-info {
+        --st-btn-default-bg: var(--st-info);
+        --st-btn-default-border: var(--st-info);
+        --st-btn-default-text: var(--st-on-status);
+    }
+
+    .st-btn-sm {
+        --st-btn-padding: 5px 12px;
+        font-size: 12.5px;
+    }
+
+    .st-btn-lg {
+        --st-btn-padding: 11px 28px;
+        font-size: 15px;
+    }
+}

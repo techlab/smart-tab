@@ -1,0 +1,99 @@
+// ============================================================================
+// SmartTab theme tokens
+// ----------------------------------------------------------------------------
+// - Every variable is prefixed --st- to avoid collisions with other apps
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// DARK values
+// ----------------------------------------------------------------------------
+@mixin st-dark {
+    color-scheme: dark;
+
+    // Surfaces
+    --st-bg: #11151d;
+    --st-surface: #1b2130;
+    --st-surface-2: #252c3d;
+    --st-border: #31384b;
+    --st-border-strong: #6b7689;
+
+    // Text
+    --st-text: #f1f5f9;
+    --st-text-muted: #94a3b8;
+    --st-text-disabled: #5f6778;
+
+    // Brand: lighter shade on dark, with dark ink on top of it
+    --st-primary: #818cf8;
+    --st-on-primary: #0f1226;
+
+    // Elevation
+    --st-shadow: 0 4px 20px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .06);
+
+    // Hover/active move toward white on dark surfaces
+    --_st-mix: #ffffff;
+}
+
+// ----------------------------------------------------------------------------
+// LIGHT values
+// ----------------------------------------------------------------------------
+.st {
+    color-scheme: light;
+
+    // ── Surfaces ──────────────────────────────────────────────────────────────
+    --st-bg: #ffffff;
+    --st-surface: #f8fafc;
+    --st-surface-2: #f1f5f9;
+    --st-border: #e2e8f0;
+    --st-border-strong: #8a96a8;
+
+    // ── Text ──────────────────────────────────────────────────────────────────
+    --st-text: #0f172a;
+    --st-text-muted: #475569;
+    --st-text-disabled: #94a3b8;
+
+    // ── Brand ─────────────────────────────────────────────────────────────────
+    --st-primary: #4f46e5;
+    --st-on-primary: #ffffff;
+
+    // ── Status (fills) ────────────────────────────────────────────────────────
+    --st-success: #22c55e;
+    --st-warning: #f59e0b;
+    --st-danger: #ef4444;
+    --st-info: #0ea5e9;
+    --st-on-status: #0b1220;
+
+    // ── Shape, motion, spacing ────────────────────────────────────────────────
+    --st-radius: .4rem;
+    --st-radius-lg: .75rem;
+    --st-border-width: 1px;
+    --st-shadow: 0 4px 20px rgba(0, 0, 0, .08), 0 0 0 1px rgba(0, 0, 0, .04);
+    --st-transition: .2s cubic-bezier(.4, 0, .2, 1);
+    --st-panel-padding: 24px;
+    --st-nav-padding: 12px 20px;
+    --st-btn-padding: 8px 18px;
+    --st-disabled-opacity: .45;
+
+    // ── Private derived values ────────────────────────────────────────────────
+    --_st-mix: #000000;
+    --_st-primary-hover: color-mix(in srgb, var(--st-primary) 88%, var(--_st-mix));
+    --_st-primary-active: color-mix(in srgb, var(--st-primary) 76%, var(--_st-mix));
+    --_st-primary-tint: color-mix(in srgb, var(--st-primary) 14%, transparent);
+    --_st-primary-tint-strong: color-mix(in srgb, var(--st-primary) 22%, transparent);
+    --_st-ring: color-mix(in srgb, var(--st-primary) 45%, transparent);
+    --_st-overlay: color-mix(in srgb, var(--st-bg) 70%, transparent);
+}
+
+// ----------------------------------------------------------------------------
+// DARK selectors
+// ----------------------------------------------------------------------------
+.st[data-color-scheme="dark"],
+[data-color-scheme="dark"] .st,
+.dark .st {
+    @include st-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    .st[data-color-scheme="auto"] {
+        @include st-dark;
+    }
+}

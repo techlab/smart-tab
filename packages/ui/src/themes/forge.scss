@@ -1,0 +1,85 @@
+@use '../base/variables' as *;
+
+// Forge theme
+.st-theme-forge {
+    &>.st-nav {
+        border-bottom: 1px solid var(--st-border);
+        background: var(--st-surface-2);
+
+        .st-nav-item {
+            position: relative;
+            border-style: solid;
+            border-width: 3px 1px 0 0;
+            border-color: transparent var(--st-border) transparent transparent;
+
+            &:last-of-type {
+                border-right-color: transparent;
+            }
+
+            &:hover:not(.disabled) {
+                color: var(--st-primary);
+            }
+
+            &.active {
+                color: var(--st-primary);
+                background: var(--st-surface);
+                border-top-color: var(--st-primary);
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    background: var(--st-surface);
+                    height: 2px;
+                    width: 100%;
+                    left: 0;
+                    bottom: -1px;
+                }
+            }
+        }
+
+        @media screen and (max-width: $breakpoint-phone) {
+            .st-nav-item {
+                border-width: 0 0 1px 3px;
+                border-color: transparent transparent var(--st-border) transparent;
+
+                &.active {
+                    border-left-color: var(--st-primary);
+                    border-top-color: transparent;
+
+                    &::after {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+
+    // Vertical layout
+    &.st-layout-vertical>.st-nav {
+        border-right: 1px solid var(--st-border);
+        border-bottom: none;
+
+        .st-nav-item {
+            border-width: 0 0 1px 3px;
+            border-color: transparent transparent var(--st-border) transparent;
+
+            &:last-of-type {
+                border-bottom-color: transparent;
+            }
+
+            &.active {
+                border-left-color: var(--st-primary);
+                border-top-color: transparent;
+
+                &::after {
+                    height: 100%;
+                    width: 2px;
+                    top: 0;
+                    left: auto;
+                    bottom: auto;
+                    right: -1px;
+                }
+            }
+        }
+    }
+}

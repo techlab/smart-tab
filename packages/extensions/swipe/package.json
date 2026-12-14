@@ -1,0 +1,66 @@
+{
+    "name": "@smart-tab/extension-swipe",
+    "version": "1.0.0",
+    "description": "Touch swipe navigation extension for SmartTab",
+    "main": "dist/index.js",
+    "module": "dist/index.mjs",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch"
+    },
+    "keywords": [
+        "extension",
+        "smarttab",
+        "swipe",
+        "touch",
+        "tab",
+        "tabs",
+        "tabpanel",
+        "tablist",
+        "navigation",
+        "user-interface",
+        "zero-dependencies",
+        "component",
+        "javascript",
+        "typescript"
+    ],
+    "license": "MIT",
+    "peerDependencies": {
+        "@smart-tab/core": ">=1.0.0"
+    },
+    "devDependencies": {
+        "@smart-tab/core": "workspace:*",
+        "tsup": "^8.0.0",
+        "typescript": "^5.0.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/techlab/smart-tab.git",
+        "directory": "packages/extensions/swipe"
+    },
+    "homepage": "https://techlaboratory.net/smart-tab",
+    "bugs": {
+        "url": "https://github.com/techlab/smart-tab/issues"
+    },
+    "author": {
+        "name": "Dipu Rajendran",
+        "email": "hello.techlab@gmail.com",
+        "url": "https://github.com/techlab"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs",
+            "require": "./dist/index.js"
+        }
+    }
+}

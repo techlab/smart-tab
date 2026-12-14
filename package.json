@@ -1,0 +1,64 @@
+{
+    "name": "smart-tab",
+    "version": "1.0.0",
+    "title": "Smart Tab",
+    "private": true,
+    "description": "A modern, framework-agnostic tab component with React & Vue support",
+    "author": {
+        "name": "Dipu Rajendran",
+        "url": "https://github.com/techlab"
+    },
+    "keywords": [
+        "tab",
+        "tabs",
+        "tabpanel",
+        "tablist",
+        "navigation",
+        "user-interface",
+        "react",
+        "reactjs",
+        "react-tabs",
+        "vue",
+        "vuejs",
+        "vue-tabs",
+        "zero-dependencies",
+        "component",
+        "components",
+        "javascript",
+        "typescript"
+    ],
+    "license": "MIT",
+    "homepage": "https://techlaboratory.net/smart-tab",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/techlab/smart-tab.git"
+    },
+    "bugs": {
+        "url": "https://github.com/techlab/smart-tab/issues"
+    },
+    "scripts": {
+        "start": "turbo run dev",
+        "dev": "turbo run dev",
+        "dev:react": "turbo run dev --filter=@smart-tab/react --filter=smarttab-react-example",
+        "dev:vanilla": "turbo run dev --filter=smarttab-vanilla-example --filter=@smart-tab/ui",
+        "dev:vue": "turbo run dev --filter=@smart-tab/vue --filter=smarttab-vue-example",
+        "dev:ui": "turbo run dev --filter=@smart-tab/ui",
+        "build": "turbo run build",
+        "lint": "turbo run lint",
+        "test": "turbo run test",
+        "changeset": "changeset",
+        "version": "changeset version && node scripts/sync-version.mjs",
+        "version-packages": "changeset version && node scripts/sync-version.mjs",
+        "release": "pnpm build && changeset publish",
+        "publish": "changeset publish"
+    },
+    "devDependencies": {
+        "@changesets/cli": "^3.0.3",
+        "turbo": "^2.9.14"
+    },
+    "packageManager": "pnpm@8.15.0",
+    "engines": {
+        "node": ">=18.0.0",
+        "pnpm": ">=8.0.0"
+    }
+}

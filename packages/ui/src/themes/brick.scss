@@ -1,0 +1,40 @@
+@use '../base/variables' as *;
+
+// Brick theme
+.st-theme-brick {
+    &>.st-nav {
+        border-bottom: 2px solid var(--st-primary);
+        padding: 8px 8px 0;
+        gap: 4px;
+
+        .st-nav-item {
+            background: transparent;
+            border-bottom: none;
+            border-top-left-radius: var(--st-radius);
+            border-top-right-radius: var(--st-radius);
+
+            &:hover:not(.disabled):not(.active) {
+                background: var(--_st-primary-tint);
+                color: var(--st-primary);
+            }
+
+            &.active {
+                color: var(--st-on-primary);
+                background: var(--st-primary);
+            }
+        }
+    }
+
+    // Vertical layout
+    &.st-layout-vertical>.st-nav {
+        border-right: 2px solid var(--st-primary);
+        border-bottom: none;
+        padding: 8px 0 8px 8px;
+
+        .st-nav-item {
+            border-top-left-radius: var(--st-radius);
+            border-bottom-left-radius: var(--st-radius);
+            border-top-right-radius: 0;
+        }
+    }
+}

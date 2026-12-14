@@ -1,0 +1,1 @@
+export { useSmartTab } from './useSmartTab';

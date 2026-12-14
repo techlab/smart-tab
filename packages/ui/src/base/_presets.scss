@@ -1,0 +1,66 @@
+/* ─────────────────────────────────────────────
+   COLOR PRESETS
+   Each preset overrides the CSS variables defined in _root.scss.
+   ───────────────────────────────────────────── */
+.st {
+
+    // ── Ocean ──────────────────────────────────────
+    &[data-color="ocean"] {
+        --st-primary: #0288d1;
+        --st-on-primary: #ffffff;
+    }
+
+    // ── Forest ─────────────────────────────────────
+    &[data-color="forest"] {
+        --st-primary: #388e3c;
+        --st-on-primary: #f1f8e9;
+    }
+
+    // ── Violet ─────────────────────────────────────
+    &[data-color="violet"] {
+        --st-primary: #7b1fa2;
+        --st-on-primary: #f3e5f5;
+    }
+
+    // ── Crimson ────────────────────────────────────
+    &[data-color="crimson"] {
+        --st-primary: #c2185b;
+        --st-on-primary: #fce4ec;
+    }
+
+    // ── Amber ──────────────────────────────────────
+    &[data-color="amber"] {
+        --st-primary: #ffa000;
+        --st-on-primary: #ffffff;
+    }
+
+    // ── Indigo ─────────────────────────────────────
+    &[data-color="indigo"] {
+        --st-primary: #3949ab;
+        --st-on-primary: #ffffff;
+    }
+
+    // ── Slate ──────────────────────────────────────
+    &[data-color="slate"] {
+        --st-primary: #1e40af;
+        --st-on-primary: #ffffff;
+    }
+
+    // ── Teal ───────────────────────────────────────
+    &[data-color="teal"] {
+        --st-primary: #0097a7;
+        --st-on-primary: #ffffff;
+    }
+
+    // ── Purple ─────────────────────────────────────
+    &[data-color="purple"] {
+        --st-primary: #7c3aed;
+        --st-on-primary: #ffffff;
+    }
+
+    // ── Green ──────────────────────────────────────
+    &[data-color="green"] {
+        --st-primary: #16a34a;
+        --st-on-primary: #ffffff;
+    }
+}
