@@ -386,6 +386,61 @@ describe('SmartTab Core', () => {
         expect(st.activeIndex).toBe(1);
     });
 
+    it('expands vertical panel container height to at least nav height when side-by-side', async () => {
+        const el = createTabDOM();
+        const nav = el.querySelector('.st-nav') as HTMLElement;
+        const panels = el.querySelector('.st-panels') as HTMLElement;
+        const firstPanel = el.querySelector('.st-panel') as HTMLElement;
+
+        Object.defineProperty(nav, 'offsetHeight', { configurable: true, get: () => 280 });
+        firstPanel.style.height = '140px';
+
+        const origGetComputedStyle = window.getComputedStyle;
+        const styleSpy = vi.spyOn(window, 'getComputedStyle').mockImplementation((target: Element) => {
+            const base = origGetComputedStyle(target);
+            if (target === panels) {
+                return {
+                    ...base,
+                    paddingTop: '0px',
+                    paddingBottom: '0px',
+                    gridColumnStart: '2',
+                } as CSSStyleDeclaration;
+            }
+            if (target === firstPanel) {
+                return { ...base, height: '140px' } as CSSStyleDeclaration;
+            }
+            return base;
+        });
+
+        try {
+            const st = new SmartTab(el, { layout: 'vertical' });
+            await flushRAF();
+            expect(panels.style.height).toBe('280px');
+
+            // When stacked (mobile grid-column: 1), use panel height instead of nav height
+            styleSpy.mockImplementation((target: Element) => {
+                const base = origGetComputedStyle(target);
+                if (target === panels) {
+                    return {
+                        ...base,
+                        paddingTop: '0px',
+                        paddingBottom: '0px',
+                        gridColumnStart: '1',
+                    } as CSSStyleDeclaration;
+                }
+                if (target === firstPanel) {
+                    return { ...base, height: '140px' } as CSSStyleDeclaration;
+                }
+                return base;
+            });
+
+            st.updateHeight();
+            expect(panels.style.height).toBe('140px');
+        } finally {
+            styleSpy.mockRestore();
+        }
+    });
+
     it('cleans up classes, attributes, and listeners on destroy()', async () => {
         const el = createTabDOM();
         const st = new SmartTab(el);

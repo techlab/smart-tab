@@ -60,9 +60,12 @@
     &>.st-panels {
         grid-column: 2;
         min-width: 0;
+        min-height: 100%;
+        align-self: stretch;
 
         @media screen and (max-width: $breakpoint-phone) {
             grid-column: 1;
+            min-height: 120px;
         }
     }
 

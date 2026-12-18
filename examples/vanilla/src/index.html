@@ -174,6 +174,63 @@
       </div>
     </div>
 
+    <!-- SECTION 3 — FOLDERS STACKED DIVIDERS -->
+    <div class="section-block">
+      <div class="section-label">Layout 03</div>
+      <div class="section-title">Folders Theme (Stacked Dividers)</div>
+      <div class="section-desc">Physical file-folder tabs with S-curve ears, custom tab colors, and optional multi-row stacked dividers.</div>
+
+      <div id="smarttab-3" class="st" data-layout="horizontal" data-theme="folders" data-initial-tab="6" data-justified="false"
+        role="region" aria-label="Architecture Movements">
+
+        <nav class="st-nav" role="tablist" aria-label="Architects">
+          <div class="st-nav-row" data-label="Organic &amp; Early Modernism">
+            <a class="st-nav-item" href="#st3-panel-1" role="tab" aria-controls="st3-panel-1" data-folder-color="blue">Frank Lloyd Wright</a>
+            <a class="st-nav-item" href="#st3-panel-2" role="tab" aria-controls="st3-panel-2" data-folder-color="red">Irving Gill</a>
+          </div>
+          <div class="st-nav-row" data-label="Expressive">
+            <a class="st-nav-item" href="#st3-panel-3" role="tab" aria-controls="st3-panel-3" data-folder-color="green">Frank Gehry</a>
+          </div>
+          <div class="st-nav-row" data-label="Monumental Modernism">
+            <a class="st-nav-item" href="#st3-panel-4" role="tab" aria-controls="st3-panel-4" data-folder-color="purple">Louis Kahn</a>
+            <a class="st-nav-item" href="#st3-panel-5" role="tab" aria-controls="st3-panel-5" data-folder-color="yellow">I. M. Pei</a>
+            <a class="st-nav-item" href="#st3-panel-6" role="tab" aria-controls="st3-panel-6" data-folder-color="black">Paul Rudolph</a>
+          </div>
+          <div class="st-nav-row" data-label="Contextual &amp; Transitional Architecture">
+            <a class="st-nav-item" href="#st3-panel-7" role="tab" aria-controls="st3-panel-7" data-folder-color="red">Mary Colter</a>
+            <a class="st-nav-item" href="#st3-panel-8" role="tab" aria-controls="st3-panel-8" data-folder-color="blue">Louis Sullivan</a>
+          </div>
+        </nav>
+
+        <div class="st-panels">
+          <section class="st-panel" id="st3-panel-1" role="tabpanel" data-label="Organic &amp; Early Modernism">
+            <p>Architecture in harmony with humanity and its environment, where form, structure, and natural landscape evolve as a unified organism.</p>
+          </section>
+          <section class="st-panel" id="st3-panel-2" role="tabpanel" data-label="Organic &amp; Early Modernism">
+            <p>Pioneering stripped-down Californian modernism built on monolithic concrete, clean geometric planes, and climate-responsive simplicity.</p>
+          </section>
+          <section class="st-panel" id="st3-panel-3" role="tabpanel" data-label="Expressive">
+            <p>Sculptural, deconstructivist forms that challenge orthogonal geometry through dynamic movement, unexpected materials, and spatial drama.</p>
+          </section>
+          <section class="st-panel" id="st3-panel-4" role="tabpanel" data-label="Monumental Modernism">
+            <p>Poetic use of raw concrete, brick, and natural daylight to shape timeless, monumental spaces grounded in geometric clarity.</p>
+          </section>
+          <section class="st-panel" id="st3-panel-5" role="tabpanel" data-label="Monumental Modernism">
+            <p>Precision geometry in glass, steel, and stone, balancing civic monumentality with crisp light-filled structural elegance.</p>
+          </section>
+          <section class="st-panel" id="st3-panel-6" role="tabpanel" data-label="Monumental Modernism">
+            <p>Bold brutalist compositions marked by interlocking volumes, textured concrete surfaces, and dramatic vertical spatial sequences.</p>
+          </section>
+          <section class="st-panel" id="st3-panel-7" role="tabpanel" data-label="Contextual &amp; Transitional Architecture">
+            <p>Architecture shaped by place, culture, and continuity rather than formal invention alone. Mix of tradition and modernity through local materials, historical reference, and environmental logic that resist the impulse to impose and choose instead to belong. A quiet but foundational thread in the fabric of American architectural identity.</p>
+          </section>
+          <section class="st-panel" id="st3-panel-8" role="tabpanel" data-label="Contextual &amp; Transitional Architecture">
+            <p>Pioneering skyscraper design pairing expressive terracotta ornamentation with honest steel-frame verticality.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script type="module">
@@ -195,6 +252,13 @@
       transition: {
         effect: 'fade',
         speed: 300,
+      },
+    });
+
+    window.tab3 = new SmartTab('#smarttab-3', {
+      transition: {
+        effect: 'fade',
+        speed: 250,
       },
     });
 

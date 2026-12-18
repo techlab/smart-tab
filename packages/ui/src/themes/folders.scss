@@ -1,0 +1,527 @@
+@use 'sass:list';
+@use '../base/variables' as *;
+
+// ============================================================================
+// Folders theme (stacked modernist file-folder tabs with S-curve ears)
+// ============================================================================
+
+$folder-wing-w: 24px;
+$folder-curve-left: "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2040'%20preserveAspectRatio='none'%3E%3Cpath%20d='M24%200C14%200%2012%2040%200%2040H24Z'%20fill='%23000'/%3E%3C/svg%3E";
+$folder-curve-right: "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2040'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%200C10%200%2012%2040%2024%2040H0Z'%20fill='%23000'/%3E%3C/svg%3E";
+
+// Signature modernist folder palette: (index: bg, ink, name)
+$folder-palette: (
+    1: (#1455d1, #ffffff, 'blue'),
+    2: (#dc2118, #ffffff, 'red'),
+    3: (#097b56, #ffffff, 'green'),
+    4: (#55176f, #ffffff, 'purple'),
+    5: (#fde021, #111111, 'yellow'),
+    6: (#050505, #ffffff, 'black'),
+);
+
+.st-theme-folders {
+    border-color: transparent;
+    box-shadow: none;
+    background: transparent;
+    border-radius: var(--st-radius);
+
+    &:has(> .st-toolbar) {
+        background: var(--st-bg);
+        border-color: var(--st-border);
+        box-shadow: var(--st-shadow);
+    }
+
+    // ── Horizontal navigation bar ────────────────────────────────────────────
+    & > .st-nav {
+        display: flex;
+        align-items: flex-end;
+        background: transparent;
+        border-bottom: none;
+        padding: 10px 20px 0;
+        gap: 4px;
+
+        .st-nav-item {
+            --_st-folder-bg: #1455d1;
+            --_st-folder-ink: #ffffff;
+
+            position: relative;
+            z-index: 1;
+            background: var(--_st-folder-bg);
+            color: var(--_st-folder-ink);
+            border: none;
+            border-radius: 0;
+            margin: 0 22px;
+            padding: 10px 18px;
+            min-height: 40px;
+            box-sizing: border-box;
+            font-family: var(--st-folder-tab-font, Georgia, 'Times New Roman', Times, serif);
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.25;
+            letter-spacing: 0.01em;
+            overflow: visible;
+            transition: background-color 0.2s ease, color 0.2s ease, padding-top 0.15s ease;
+
+            // S-curve flared left & right wings
+            &::before,
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: #{$folder-wing-w};
+                background: inherit;
+                pointer-events: none;
+                -webkit-mask-size: 100% 100%;
+                mask-size: 100% 100%;
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+            }
+
+            &::before {
+                right: calc(100% - 0.5px);
+                -webkit-mask-image: url("#{$folder-curve-left}");
+                mask-image: url("#{$folder-curve-left}");
+            }
+
+            &::after {
+                left: calc(100% - 0.5px);
+                -webkit-mask-image: url("#{$folder-curve-right}");
+                mask-image: url("#{$folder-curve-right}");
+            }
+
+            &:hover:not(.disabled):not(.active) {
+                z-index: 4;
+                color: var(--_st-folder-ink);
+                padding-top: 12px;
+            }
+
+            &:focus-visible {
+                outline: 2px solid color-mix(in srgb, currentColor 75%, transparent);
+                outline-offset: -4px;
+                box-shadow: none;
+                z-index: 10;
+            }
+
+            &.active {
+                z-index: 5;
+                color: var(--_st-folder-ink);
+                font-weight: 400;
+            }
+
+            &.error {
+                --_st-folder-bg: var(--st-danger);
+                --_st-folder-ink: var(--st-on-status);
+            }
+
+            &.warning {
+                --_st-folder-bg: var(--st-warning);
+                --_st-folder-ink: var(--st-on-status);
+            }
+
+            // Cyclic default colors
+            @each $i, $pair in $folder-palette {
+                $bg: list.nth($pair, 1);
+                $ink: list.nth($pair, 2);
+
+                &:nth-child(6n+#{$i} of .st-nav-item) {
+                    --_st-folder-bg: #{$bg};
+                    --_st-folder-ink: #{$ink};
+                }
+            }
+
+            // Explicit per-tab color override via data-folder-color="..."
+            @each $i, $pair in $folder-palette {
+                $bg: list.nth($pair, 1);
+                $ink: list.nth($pair, 2);
+                $name: list.nth($pair, 3);
+
+                &[data-folder-color="#{$name}"] {
+                    --_st-folder-bg: #{$bg};
+                    --_st-folder-ink: #{$ink};
+                }
+            }
+        }
+
+        // ── Multi-row stacked folder divider layout ──────────────────────────
+        &:has(> .st-nav-row) {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 10px 0 0;
+            gap: 0;
+            overflow: visible;
+
+            .st-nav-row {
+                --_st-row-bg: #1455d1;
+                --_st-row-ink: #ffffff;
+
+                display: flex;
+                flex-wrap: nowrap;
+                align-items: flex-end;
+                position: relative;
+                z-index: 1;
+                padding: 0 20px 52px;
+                gap: 4px;
+
+                & + .st-nav-row {
+                    margin-top: -40px;
+                }
+
+                &:last-of-type {
+                    padding-bottom: 0;
+                }
+
+                & > .st-nav-item {
+                    flex: 0 1 auto !important;
+                    z-index: 2;
+
+                    &:hover:not(.disabled):not(.active) {
+                        z-index: 4;
+                    }
+
+                    &.active {
+                        z-index: 5;
+                    }
+                }
+
+                &:not(:last-of-type)::after {
+                    content: attr(data-label);
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    height: 52px;
+                    background: var(--_st-row-bg);
+                    color: color-mix(in srgb, var(--_st-row-ink) 80%, transparent);
+                    border-radius: 4px 4px 0 0;
+                    padding: 8px 20px 0;
+                    box-sizing: border-box;
+                    text-align: right;
+                    font-family: var(--st-folder-panel-font, ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace);
+                    font-size: 0.72rem;
+                    line-height: 1.2;
+                    letter-spacing: 0.01em;
+                    z-index: 1;
+                    pointer-events: none;
+                    transition: background-color 0.25s ease, color 0.25s ease;
+                }
+
+                // Default strip color from first tab in row (or active tab in row)
+                @each $i, $pair in $folder-palette {
+                    $bg: list.nth($pair, 1);
+                    $ink: list.nth($pair, 2);
+
+                    &:has(> .st-nav-item:first-child:nth-child(6n+#{$i} of .st-nav-item)) {
+                        --_st-row-bg: #{$bg};
+                        --_st-row-ink: #{$ink};
+                    }
+                }
+
+                @each $i, $pair in $folder-palette {
+                    $bg: list.nth($pair, 1);
+                    $ink: list.nth($pair, 2);
+                    $name: list.nth($pair, 3);
+
+                    &:has(> .st-nav-item:first-child[data-folder-color="#{$name}"]) {
+                        --_st-row-bg: #{$bg};
+                        --_st-row-ink: #{$ink};
+                    }
+                }
+
+                @each $i, $pair in $folder-palette {
+                    $bg: list.nth($pair, 1);
+                    $ink: list.nth($pair, 2);
+
+                    &:has(> .st-nav-item:nth-child(6n+#{$i} of .st-nav-item).active) {
+                        --_st-row-bg: #{$bg};
+                        --_st-row-ink: #{$ink};
+                    }
+                }
+
+                @each $i, $pair in $folder-palette {
+                    $bg: list.nth($pair, 1);
+                    $ink: list.nth($pair, 2);
+                    $name: list.nth($pair, 3);
+
+                    &:has(> .st-nav-item.active[data-folder-color="#{$name}"]) {
+                        --_st-row-bg: #{$bg};
+                        --_st-row-ink: #{$ink};
+                    }
+                }
+            }
+        }
+
+        // Scroll buttons
+        & > .st-nav-scroll-btn {
+            background: var(--st-bg);
+            color: var(--st-text);
+            align-self: stretch;
+        }
+    }
+
+    // ── Content panels (matched to active tab color) ─────────────────────────
+    & > .st-panels {
+        --_st-panel-bg: #1455d1;
+        --_st-panel-ink: #ffffff;
+        --st-surface: var(--_st-panel-bg);
+        --st-text: var(--_st-panel-ink);
+        --st-text-muted: color-mix(in srgb, var(--_st-panel-ink) 80%, transparent);
+
+        position: relative;
+        z-index: 1;
+        background: var(--_st-panel-bg);
+        color: var(--_st-panel-ink);
+        border-radius: 4px 4px var(--st-radius) var(--st-radius);
+        font-family: var(--st-folder-panel-font, ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace);
+        transition: height 0.4s ease, background-color 0.25s ease, color 0.25s ease;
+
+        &:has(> .st-panel) {
+            min-height: 150px;
+        }
+
+        & > .st-panel {
+            background: transparent;
+            color: var(--_st-panel-ink);
+
+            &[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                text-align: right;
+                font-size: 0.72rem;
+                line-height: 1.2;
+                letter-spacing: 0.01em;
+                color: color-mix(in srgb, var(--_st-panel-ink) 80%, transparent);
+                margin-top: -8px;
+                margin-bottom: 16px;
+            }
+
+            .st-title {
+                color: var(--_st-panel-ink);
+            }
+
+            .st-desc {
+                color: color-mix(in srgb, var(--_st-panel-ink) 82%, transparent);
+            }
+        }
+    }
+
+    // Match panel color to active tab
+    @each $i, $pair in $folder-palette {
+        $bg: list.nth($pair, 1);
+        $ink: list.nth($pair, 2);
+
+        &:has(.st-nav-item:nth-child(6n+#{$i} of .st-nav-item).active) > .st-panels {
+            --_st-panel-bg: #{$bg};
+            --_st-panel-ink: #{$ink};
+        }
+    }
+
+    @each $i, $pair in $folder-palette {
+        $bg: list.nth($pair, 1);
+        $ink: list.nth($pair, 2);
+        $name: list.nth($pair, 3);
+
+        &:has(.st-nav-item.active[data-folder-color="#{$name}"]) > .st-panels {
+            --_st-panel-bg: #{$bg};
+            --_st-panel-ink: #{$ink};
+        }
+    }
+
+    &:has(.st-nav-item.active.error) > .st-panels {
+        --_st-panel-bg: var(--st-danger);
+        --_st-panel-ink: var(--st-on-status);
+    }
+
+    &:has(.st-nav-item.active.warning) > .st-panels {
+        --_st-panel-bg: var(--st-warning);
+        --_st-panel-ink: var(--st-on-status);
+    }
+
+    // ── SmartTab Color Preset integration (when non-default preset is set) ───
+    &[data-color]:not([data-color="default"]):not([data-color=""]) {
+        $preset-mixes: (
+            1: (var(--st-primary), var(--st-on-primary)),
+            2: (color-mix(in srgb, var(--st-primary) 78%, #000000), #ffffff),
+            3: (color-mix(in srgb, var(--st-primary) 62%, #000000), #ffffff),
+            4: (color-mix(in srgb, var(--st-primary) 46%, #000000), #ffffff),
+            5: (color-mix(in srgb, var(--st-primary) 82%, #ffffff), #0f172a),
+            6: (#111827, #ffffff),
+        );
+
+        & > .st-nav .st-nav-item {
+            @each $i, $pair in $preset-mixes {
+                $bg: list.nth($pair, 1);
+                $ink: list.nth($pair, 2);
+
+                &:nth-child(6n+#{$i} of .st-nav-item) {
+                    --_st-folder-bg: #{$bg};
+                    --_st-folder-ink: #{$ink};
+                }
+            }
+
+            &.error {
+                --_st-folder-bg: var(--st-danger);
+                --_st-folder-ink: var(--st-on-status);
+            }
+
+            &.warning {
+                --_st-folder-bg: var(--st-warning);
+                --_st-folder-ink: var(--st-on-status);
+            }
+        }
+
+        & > .st-nav .st-nav-row {
+            @each $i, $pair in $preset-mixes {
+                $bg: list.nth($pair, 1);
+                $ink: list.nth($pair, 2);
+
+                &:has(> .st-nav-item:first-child:nth-child(6n+#{$i} of .st-nav-item)),
+                &:has(> .st-nav-item:nth-child(6n+#{$i} of .st-nav-item).active) {
+                    --_st-row-bg: #{$bg};
+                    --_st-row-ink: #{$ink};
+                }
+            }
+        }
+
+        @each $i, $pair in $preset-mixes {
+            $bg: list.nth($pair, 1);
+            $ink: list.nth($pair, 2);
+
+            &:has(.st-nav-item:nth-child(6n+#{$i} of .st-nav-item).active) > .st-panels {
+                --_st-panel-bg: #{$bg};
+                --_st-panel-ink: #{$ink};
+            }
+        }
+
+        &:has(.st-nav-item.active.error) > .st-panels {
+            --_st-panel-bg: var(--st-danger);
+            --_st-panel-ink: var(--st-on-status);
+        }
+
+        &:has(.st-nav-item.active.warning) > .st-panels {
+            --_st-panel-bg: var(--st-warning);
+            --_st-panel-ink: var(--st-on-status);
+        }
+    }
+
+    // ── Phone breakpoint (stacked horizontal nav) ────────────────────────────
+    @media screen and (max-width: $breakpoint-phone) {
+        & > .st-nav {
+            padding: 0;
+            gap: 0;
+
+            .st-nav-item {
+                margin: 0;
+                border-radius: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+
+                &::before,
+                &::after {
+                    display: none;
+                }
+
+                &:hover:not(.disabled):not(.active) {
+                    padding-top: 10px;
+                }
+            }
+
+            &:has(> .st-nav-row) {
+                padding: 0;
+
+                .st-nav-row {
+                    flex-direction: column;
+                    align-items: stretch;
+                    padding: 0;
+                    gap: 0;
+
+                    & + .st-nav-row {
+                        margin-top: 0;
+                    }
+
+                    &::after {
+                        display: none;
+                    }
+                }
+            }
+        }
+
+        & > .st-panels {
+            border-radius: 0 0 var(--st-radius) var(--st-radius);
+        }
+    }
+
+    // ── Vertical layout ──────────────────────────────────────────────────────
+    &.st-layout-vertical {
+        & > .st-nav {
+            border-right: none;
+            border-bottom: none;
+            padding: 16px 0 16px 10px;
+            gap: 20px;
+            align-items: stretch;
+            overflow: visible;
+
+            .st-nav-item {
+                margin: 0;
+                padding: 12px 20px;
+                border-radius: 14px 0 0 14px;
+                min-height: 42px;
+                justify-content: flex-start;
+
+                &::before,
+                &::after {
+                    left: auto;
+                    right: 0;
+                    width: 8px;
+                    height: 8px;
+                    -webkit-mask-image: none;
+                    mask-image: none;
+                }
+
+                &::before {
+                    top: -8px;
+                    bottom: auto;
+                    background: radial-gradient(circle at 0 0, transparent 8px, var(--_st-folder-bg) 8.5px);
+                }
+
+                &::after {
+                    top: auto;
+                    bottom: -8px;
+                    background: radial-gradient(circle at 0 100%, transparent 8px, var(--_st-folder-bg) 8.5px);
+                }
+
+                &:hover:not(.disabled):not(.active) {
+                    padding-top: 12px;
+                    padding-left: 24px;
+                }
+            }
+
+            @media screen and (max-width: $breakpoint-phone) {
+                padding: 0;
+                gap: 0;
+
+                .st-nav-item {
+                    border-radius: 0;
+
+                    &::before,
+                    &::after {
+                        display: none;
+                    }
+
+                    &:hover:not(.disabled):not(.active) {
+                        padding-left: 20px;
+                    }
+                }
+            }
+        }
+
+        & > .st-panels {
+            border-radius: 4px var(--st-radius) var(--st-radius) 4px;
+            min-height: 100%;
+
+            @media screen and (max-width: $breakpoint-phone) {
+                border-radius: 0 0 var(--st-radius) var(--st-radius);
+                min-height: 120px;
+            }
+        }
+    }
+}

@@ -208,6 +208,7 @@ const themeList: Record<string, string> = {
   soft: "Soft",
   cards: "Cards",
   minimal: "Minimal",
+  folders: "Folders",
 };
 
 const colorList: Record<string, string> = {

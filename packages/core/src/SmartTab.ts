@@ -19,7 +19,7 @@ import { OptionsParser } from './OptionsParser';
 import { TabNavigator } from './TabNavigator';
 import { TabItem } from './TabItem';
 import { TabItemCollection } from './TabItemCollection';
-import { STYLES, DATA_ATTRIBUTES, EVENTS, TAB_DIRECTION, TAB_POSITION, CONTENT_DIRECTION } from './constants';
+import { STYLES, DATA_ATTRIBUTES, EVENTS, TAB_DIRECTION, TAB_POSITION, CONTENT_DIRECTION, LAYOUT } from './constants';
 
 export class SmartTab implements TabInterface {
     private _options: TabOptions;
@@ -571,7 +571,19 @@ export class SmartTab implements TabInterface {
         const containerStyle = window.getComputedStyle(this.container);
         const paddingTop = parseFloat(containerStyle.paddingTop) || 0;
         const paddingBottom = parseFloat(containerStyle.paddingBottom) || 0;
-        const totalHeight = parseFloat(h) + paddingTop + paddingBottom;
+        let totalHeight = parseFloat(h) + paddingTop + paddingBottom;
+
+        if (this._options.layout === LAYOUT.VERTICAL) {
+            const isStacked = containerStyle.gridColumnStart === '1'
+                || (typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 640px)').matches);
+            if (!isStacked) {
+                const navHeight = this.nav.offsetHeight;
+                if (navHeight > totalHeight) {
+                    totalHeight = navHeight;
+                }
+            }
+        }
+
         setElementHeight(this.container, `${totalHeight}px`);
     }
 

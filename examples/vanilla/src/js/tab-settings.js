@@ -70,6 +70,7 @@ function initTabControls() {
         soft: 'Soft',
         cards: 'Cards',
         minimal: 'Minimal',
+        folders: 'Folders',
     };
     const themeSelect = document.getElementById('theme-select');
     if (themeSelect) {
