@@ -441,6 +441,55 @@ describe('SmartTab Core', () => {
         }
     });
 
+    it('sets data-st-offset for deck theme, supports clicking peeking cards, and cleans up on theme switch/destroy', async () => {
+        const el = createTabDOM(4);
+        const panels = Array.from(el.querySelectorAll('.st-panel')) as HTMLElement[];
+        const st = new SmartTab(el, {
+            theme: 'deck',
+            initialTab: 1,
+            transition: { effect: 'paging', speed: 0 },
+        });
+        await flushRAF();
+
+        expect(el.classList.contains('st-theme-deck')).toBe(true);
+        expect(panels.map(p => p.getAttribute('data-st-offset'))).toEqual(['-1', '0', '1', '2']);
+        expect(st.container.style.getPropertyValue('--st-paging-speed')).toBe('0ms');
+
+        // Clicking a peeking card switches to that tab
+        panels[2].click();
+        await flushMicrotasks();
+        expect(st.activeIndex).toBe(2);
+        expect(panels.map(p => p.getAttribute('data-st-offset'))).toEqual(['-2', '-1', '0', '1']);
+
+        // Switching away from deck clears deck attributes
+        st.setOptions({ theme: 'basic' });
+        await flushMicrotasks();
+        expect(panels.every(p => !p.hasAttribute('data-st-offset'))).toBe(true);
+
+        // Switching back to deck restores them and destroy cleans up
+        st.setOptions({ theme: 'deck' });
+        await flushMicrotasks();
+        expect(panels[2].getAttribute('data-st-offset')).toBe('0');
+        st.destroy();
+        expect(panels.every(p => !p.hasAttribute('data-st-offset'))).toBe(true);
+    });
+
+    it('supports paging transition on non-deck themes', async () => {
+        const el = createTabDOM(3);
+        const st = new SmartTab(el, {
+            theme: 'basic',
+            transition: { effect: 'paging', speed: 0 },
+        });
+        await flushRAF();
+
+        expect(st.activeIndex).toBe(0);
+        st.next();
+        await flushMicrotasks();
+        expect(st.activeIndex).toBe(1);
+        expect(st.tab(1).page.style.display).toBe('block');
+        expect(st.tab(0).page.style.display).toBe('none');
+    });
+
     it('cleans up classes, attributes, and listeners on destroy()', async () => {
         const el = createTabDOM();
         const st = new SmartTab(el);

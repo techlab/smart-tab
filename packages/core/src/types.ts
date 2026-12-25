@@ -46,7 +46,7 @@ export interface Behavior {
 }
 
 export interface Transition {
-    effect: 'default' | 'none' | 'fade' | 'slideHorizontal' | 'slideVertical' | 'slideSwing' | 'css' | string;
+    effect: 'default' | 'none' | 'fade' | 'slideHorizontal' | 'slideVertical' | 'slideSwing' | 'paging' | 'css' | string;
     speed: number;
     easing: string;
     css: {

@@ -280,6 +280,130 @@ export const transitions: Record<string, TransitionHandler> = {
     },
 
     /**
+     * Paging / card-deck transition
+     * - With theme "deck", coordinates with CSS fanned card transitions using data-st-offset.
+     * - With any other theme, smoothly pages cards horizontally (or vertically in vertical layout)
+     *   with subtle depth scaling and deceleration easing.
+     */
+    paging: (
+        next: HTMLElement,
+        current: HTMLElement | null,
+        tabDirection: TabDirection,
+        smartTab: TabInterface,
+        callback: TransitionCallback
+    ): void => {
+        if (!next) {
+            transitions.default(next, current, tabDirection, smartTab, callback);
+            return;
+        }
+
+        const { speed } = smartTab.options.transition;
+        const container = next.parentElement;
+
+        // Deck theme handles full multi-card fan animation in CSS via data-st-offset
+        if (smartTab.options.theme === 'deck') {
+            if (container && speed >= 0) {
+                container.style.setProperty('--st-paging-speed', `${speed}ms`);
+            }
+            if (!current || speed <= 0) {
+                callback();
+                return;
+            }
+            setTimeout(() => callback(), speed);
+            return;
+        }
+
+        if (!current || speed <= 0) {
+            if (current) hideElement(current);
+            showElement(next);
+            callback();
+            return;
+        }
+
+        const isVertical = smartTab.options.layout === 'vertical';
+        const isBackward = tabDirection === 'backward';
+        const containerOffsetWidth = container ? container.offsetWidth : 400;
+        const containerOffsetHeight = container ? container.offsetHeight : 300;
+        const cs = container ? getComputedStyle(container) : null;
+        const padL = cs ? parseFloat(cs.paddingLeft) || 0 : 0;
+        const padR = cs ? parseFloat(cs.paddingRight) || 0 : 0;
+        const padT = cs ? parseFloat(cs.paddingTop) || 0 : 0;
+        const padB = cs ? parseFloat(cs.paddingBottom) || 0 : 0;
+        const contentWidth = container ? container.clientWidth - padL - padR : containerOffsetWidth;
+        const contentHeight = container ? container.clientHeight - padT - padB : containerOffsetHeight;
+
+        const travel = (isVertical ? Math.min(contentHeight, 220) : Math.min(contentWidth, 320)) * 0.45;
+        const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+        if (container) {
+            container.style.position = 'relative';
+            container.style.overflow = 'hidden';
+            container.style.width = `${containerOffsetWidth}px`;
+            container.style.height = `${containerOffsetHeight}px`;
+        }
+
+        const prepLayer = (el: HTMLElement, zIndex: string) => {
+            el.style.position = 'absolute';
+            el.style.left = `${padL}px`;
+            el.style.top = `${padT}px`;
+            el.style.width = `${contentWidth}px`;
+            el.style.zIndex = zIndex;
+            el.style.willChange = 'transform, opacity';
+        };
+
+        const cleanupLayer = (el: HTMLElement) => {
+            el.style.position = '';
+            el.style.left = '';
+            el.style.top = '';
+            el.style.width = '';
+            el.style.zIndex = '';
+            el.style.transform = '';
+            el.style.opacity = '';
+            el.style.willChange = '';
+        };
+
+        const setTransform = (el: HTMLElement, offsetPx: number, scale: number, opacity: number) => {
+            const axis = isVertical ? 'Y' : 'X';
+            el.style.transform = `translate${axis}(${offsetPx}px) scale(${scale})`;
+            el.style.opacity = String(opacity);
+        };
+
+        const exitTo = isBackward ? travel : -travel;
+        const enterFrom = isBackward ? -travel : travel;
+
+        prepLayer(current, '1');
+        prepLayer(next, '2');
+        setTransform(current, 0, 1, 1);
+        setTransform(next, enterFrom, 0.92, 0);
+        showElement(next);
+
+        const start = performance.now();
+        const tick = (now: number) => {
+            const raw = Math.min((now - start) / speed, 1);
+            const p = easeOut(raw);
+
+            setTransform(current, exitTo * p, 1 - 0.08 * p, 1 - p);
+            setTransform(next, enterFrom * (1 - p), 0.92 + 0.08 * p, p);
+
+            if (raw < 1) {
+                requestAnimationFrame(tick);
+            } else {
+                hideElement(current);
+                cleanupLayer(current);
+                cleanupLayer(next);
+                if (container) {
+                    container.style.position = '';
+                    container.style.overflow = '';
+                    container.style.width = '';
+                    container.style.height = '';
+                }
+                callback();
+            }
+        };
+        requestAnimationFrame(tick);
+    },
+
+    /**
      * CSS animation transition
      */
     css: (

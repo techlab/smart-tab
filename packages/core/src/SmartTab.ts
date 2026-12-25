@@ -289,6 +289,15 @@ export class SmartTab implements TabInterface {
                 if (e.target && e.target instanceof HTMLElement) {
                     this.navScroll.scroll(e.target.dataset.scrollAction as 'prev' | 'next');
                 }
+            } else if (this._options.theme === 'deck') {
+                const panel = target.closest?.(`.${STYLES.CONTENT.PANEL}`) as HTMLElement | null;
+                if (panel && this.container.contains(panel)) {
+                    const idx = this.tabItems.findIndex(item => item.page === panel);
+                    if (idx !== -1 && idx !== this._activeIndex && this.navigator.isShowable(idx)) {
+                        e.preventDefault();
+                        this.showTab(idx);
+                    }
+                }
             }
         };
         this.binder.bind(this.main, EVENTS.CLICK, mainClickHandler);
@@ -391,6 +400,36 @@ export class SmartTab implements TabInterface {
 
     private setAnchor(tabIdx: number): void {
         this.stateManager.setAnchor(tabIdx, this._activeIndex);
+        this.updateDeckOffsets(tabIdx);
+    }
+
+    private updateDeckOffsets(activeIdx: number): void {
+        if (this._options.theme !== 'deck') {
+            this.tabItems.forEach(({ page }) => {
+                if (page) {
+                    page.removeAttribute('data-st-offset');
+                    page.removeAttribute('data-st-hidden');
+                }
+            });
+            return;
+        }
+
+        const visibleEntries = this.tabItems.filter(({ tab }) => !tab.classList.contains(STYLES.STATES.HIDDEN));
+        const activeTab = this.tabItems[activeIdx]?.tab;
+        const activePos = activeTab ? visibleEntries.findIndex(({ tab }) => tab === activeTab) : -1;
+
+        this.tabItems.forEach(({ tab, page }) => {
+            if (!page) return;
+            if (tab.classList.contains(STYLES.STATES.HIDDEN)) {
+                page.setAttribute('data-st-hidden', 'true');
+                page.removeAttribute('data-st-offset');
+                return;
+            }
+            page.removeAttribute('data-st-hidden');
+            const pos = visibleEntries.findIndex(e => e.tab === tab);
+            const offset = activePos >= 0 ? pos - activePos : pos;
+            page.setAttribute('data-st-offset', String(offset));
+        });
     }
 
     private setButtons(tabPosition: TabPosition): void {
@@ -834,6 +873,8 @@ export class SmartTab implements TabInterface {
             if (page) {
                 page.style.removeProperty('display');
                 page.style.removeProperty('height');
+                page.removeAttribute('data-st-offset');
+                page.removeAttribute('data-st-hidden');
             }
         });
 

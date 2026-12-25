@@ -16,6 +16,7 @@ const themeList: Record<string, string> = {
     cards: "Cards",
     minimal: "Minimal",
     folders: "Folders",
+    deck: "Deck",
 };
 
 const colorList: Record<string, string> = {
@@ -48,6 +49,7 @@ const transitionList: Record<string, Record<string, string>> = {
         slideHorizontal: "Slide Horizontal",
         slideVertical: "Slide Vertical",
         slideSwing: "Slide Swing",
+        paging: "Paging",
     },
     CSS: {
         cssSlideH: "Slide Horizontal",

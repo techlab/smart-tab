@@ -71,6 +71,7 @@ function initTabControls() {
         cards: 'Cards',
         minimal: 'Minimal',
         folders: 'Folders',
+        deck: 'Deck',
     };
     const themeSelect = document.getElementById('theme-select');
     if (themeSelect) {
@@ -90,6 +91,7 @@ function initTabControls() {
             slideHorizontal: 'Slide Horizontal',
             slideVertical: 'Slide Vertical',
             slideSwing: 'Slide Swing',
+            paging: 'Paging',
         },
         'CSS': {
             cssSlideH: 'Slide Horizontal',

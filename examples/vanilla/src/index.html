@@ -231,6 +231,51 @@
       </div>
     </div>
 
+    <!-- SECTION 4 — DECK THEME (FANNED CARDS + PAGING) -->
+    <div class="section-block">
+      <div class="section-label">Layout 04</div>
+      <div class="section-title">Deck Theme (Paging Cards)</div>
+      <div class="section-desc">Fanned obsidian card deck with depth scaling, clickable peeking cards, and smooth paging transitions.</div>
+
+      <div id="smarttab-4" class="st" data-layout="horizontal" data-theme="deck" data-initial-tab="1" data-justified="false"
+        role="region" aria-label="Language Deck">
+
+        <nav class="st-nav" role="tablist" aria-label="Languages">
+          <a class="st-nav-item" href="#st4-panel-1" role="tab" aria-controls="st4-panel-1">简体中文</a>
+          <a class="st-nav-item" href="#st4-panel-2" role="tab" aria-controls="st4-panel-2">English</a>
+          <a class="st-nav-item" href="#st4-panel-3" role="tab" aria-controls="st4-panel-3">日本語</a>
+          <a class="st-nav-item" href="#st4-panel-4" role="tab" aria-controls="st4-panel-4">한국어</a>
+        </nav>
+
+        <div class="st-panels">
+          <section class="st-panel" id="st4-panel-1" role="tabpanel" data-label="简体中文">
+            <div style="text-align: center; padding: 36px 12px;">
+              <div class="st-title">嗨，我们今天要构建什么？</div>
+              <div class="st-desc">点击两侧卡片或上方标签，体验丝滑的翻页切换效果。</div>
+            </div>
+          </section>
+          <section class="st-panel" id="st4-panel-2" role="tabpanel" data-label="English">
+            <div style="text-align: center; padding: 36px 12px;">
+              <div class="st-title">Hi, what are we building today?</div>
+              <div class="st-desc">Click any peeking card on the left or right, or use the tabs above to page through the deck.</div>
+            </div>
+          </section>
+          <section class="st-panel" id="st4-panel-3" role="tabpanel" data-label="日本語">
+            <div style="text-align: center; padding: 36px 12px;">
+              <div class="st-title">こんにちは、今日は何を作りましょうか？</div>
+              <div class="st-desc">左右のカードや上のタブをクリックして、ページングアニメーションを確認できます。</div>
+            </div>
+          </section>
+          <section class="st-panel" id="st4-panel-4" role="tabpanel" data-label="한국어">
+            <div style="text-align: center; padding: 36px 12px;">
+              <div class="st-title">안녕하세요, 오늘은 무엇을 만들어 볼까요?</div>
+              <div class="st-desc">양쪽 카드나 상단 탭을 클릭해 부드러운 페이징 전환을 경험해 보세요.</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script type="module">
@@ -259,6 +304,13 @@
       transition: {
         effect: 'fade',
         speed: 250,
+      },
+    });
+
+    window.tab4 = new SmartTab('#smarttab-4', {
+      transition: {
+        effect: 'paging',
+        speed: 450,
       },
     });
 

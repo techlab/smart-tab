@@ -1,0 +1,368 @@
+@use '../base/variables' as *;
+
+// ============================================================================
+// Deck theme (fanned obsidian card-deck carousel with paging animation)
+// ============================================================================
+
+.st-theme-deck {
+    --st-deck-card-width: 64%;
+    --st-deck-card-radius: 18px;
+    --st-deck-card-bg: linear-gradient(180deg, #0b0d12 0%, #06070a 100%);
+    --st-deck-card-border: rgba(255, 255, 255, 0.1);
+    --st-deck-card-text: #f8fafc;
+    --st-deck-card-muted: #94a3b8;
+    --st-deck-card-shadow: 0 24px 60px rgba(8, 15, 30, 0.45), 0 4px 16px rgba(0, 0, 0, 0.35);
+    --st-deck-card-shadow-side: 0 18px 42px rgba(8, 15, 30, 0.38);
+    --st-deck-stage-bg: radial-gradient(
+        ellipse at 50% 42%,
+        color-mix(in srgb, var(--st-primary) 16%, #eef6ff) 0%,
+        color-mix(in srgb, var(--st-primary) 26%, #cde5ff) 55%,
+        color-mix(in srgb, var(--st-primary) 34%, #a8d4ff) 100%
+    );
+    --st-deck-pill-bg: rgba(255, 255, 255, 0.09);
+    --st-deck-pill-border: rgba(255, 255, 255, 0.14);
+    --st-deck-pill-text: #f1f5f9;
+    --st-paging-speed: 450ms;
+    --st-deck-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    border-color: var(--st-border);
+    background: var(--st-bg);
+
+    // ── Dark color scheme tuning ─────────────────────────────────────────────
+    &[data-color-scheme="dark"],
+    [data-color-scheme="dark"] &,
+    .dark & {
+        --st-deck-stage-bg: radial-gradient(
+            ellipse at 50% 42%,
+            color-mix(in srgb, var(--st-primary) 20%, #162338) 0%,
+            color-mix(in srgb, var(--st-primary) 10%, #0d1422) 58%,
+            #090d16 100%
+        );
+        --st-deck-card-bg: linear-gradient(180deg, #090b10 0%, #040507 100%);
+        --st-deck-card-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 4px 18px rgba(0, 0, 0, 0.5);
+        --st-deck-card-shadow-side: 0 18px 46px rgba(0, 0, 0, 0.58);
+    }
+
+    // ── Navigation pill strip ────────────────────────────────────────────────
+    & > .st-nav {
+        background: color-mix(in srgb, var(--st-bg) 88%, var(--st-surface-2));
+        border-bottom: var(--st-border-width) solid var(--st-border);
+        padding: 10px 14px;
+        gap: 6px;
+        align-items: center;
+
+        .st-nav-item {
+            border-radius: 999px;
+            border: 1px solid transparent;
+            padding: 7px 16px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--st-text-muted);
+            background: transparent;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+            &:hover:not(.disabled):not(.active) {
+                background: var(--st-surface-2);
+                color: var(--st-text);
+            }
+
+            &.active {
+                background: #0b0d12;
+                color: #f8fafc;
+                border-color: rgba(255, 255, 255, 0.14);
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+            }
+        }
+    }
+
+    // ── Fanned deck stage ────────────────────────────────────────────────────
+    & > .st-panels {
+        position: relative;
+        overflow: hidden;
+        padding: 40px 24px;
+        min-height: 320px;
+        background: var(--st-deck-stage-bg);
+        color: var(--st-deck-card-text);
+        transition: height var(--st-paging-speed) var(--st-deck-ease);
+
+        // Every panel stays mounted as a card in the fanned deck
+        & > .st-panel {
+            display: block !important;
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            width: var(--st-deck-card-width) !important;
+            min-height: 240px;
+            padding: 36px 38px;
+            border-radius: var(--st-deck-card-radius);
+            border: 1px solid var(--st-deck-card-border);
+            background: var(--st-deck-card-bg);
+            color: var(--st-deck-card-text);
+            box-shadow: var(--st-deck-card-shadow-side);
+            transform-origin: center center;
+            will-change: transform, opacity, filter;
+            backface-visibility: hidden;
+            transition:
+                transform var(--st-paging-speed) var(--st-deck-ease),
+                opacity var(--st-paging-speed) var(--st-deck-ease),
+                filter var(--st-paging-speed) ease,
+                box-shadow var(--st-paging-speed) ease;
+
+            // Default tucked-away state for distant positive offsets (+3, +4, ...)
+            transform: translate(calc(-50% + 44%), -50%) scale(0.72);
+            opacity: 0;
+            filter: brightness(0.5);
+            z-index: 6;
+            pointer-events: none;
+
+            &[data-st-hidden="true"] {
+                display: none !important;
+            }
+
+            // Distant negative offsets (-3, -4, ...)
+            &[data-st-offset^="-"] {
+                transform: translate(calc(-50% - 44%), -50%) scale(0.72);
+                opacity: 0;
+                filter: brightness(0.5);
+                z-index: 6;
+                pointer-events: none;
+            }
+
+            // Two steps away
+            &[data-st-offset="-2"] {
+                transform: translate(calc(-50% - 36%), -50%) scale(0.81);
+                opacity: 0.9;
+                filter: brightness(0.58);
+                z-index: 8;
+                pointer-events: auto;
+                cursor: pointer;
+
+                &:hover {
+                    filter: brightness(0.76);
+                }
+            }
+
+            &[data-st-offset="2"] {
+                transform: translate(calc(-50% + 36%), -50%) scale(0.81);
+                opacity: 0.9;
+                filter: brightness(0.58);
+                z-index: 8;
+                pointer-events: auto;
+                cursor: pointer;
+
+                &:hover {
+                    filter: brightness(0.76);
+                }
+            }
+
+            // Immediately adjacent cards
+            &[data-st-offset="-1"] {
+                transform: translate(calc(-50% - 22%), -50%) scale(0.9);
+                opacity: 0.97;
+                filter: brightness(0.76);
+                z-index: 9;
+                pointer-events: auto;
+                cursor: pointer;
+
+                &:hover {
+                    filter: brightness(0.9);
+                }
+            }
+
+            &[data-st-offset="1"] {
+                transform: translate(calc(-50% + 22%), -50%) scale(0.9);
+                opacity: 0.97;
+                filter: brightness(0.76);
+                z-index: 9;
+                pointer-events: auto;
+                cursor: pointer;
+
+                &:hover {
+                    filter: brightness(0.9);
+                }
+            }
+
+            // Active centered front card
+            &[data-st-offset="0"] {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+                filter: brightness(1);
+                z-index: 10;
+                box-shadow: var(--st-deck-card-shadow);
+                pointer-events: auto;
+                cursor: default;
+            }
+
+            // Card pill badge (top-right on center/right cards, top-left on left-peeking cards)
+            &[data-label]::before {
+                content: attr(data-label);
+                position: absolute;
+                top: 18px;
+                right: 20px;
+                padding: 5px 14px;
+                border-radius: 999px;
+                background: var(--st-deck-pill-bg);
+                border: 1px solid var(--st-deck-pill-border);
+                color: var(--st-deck-pill-text);
+                font-size: 0.78rem;
+                font-weight: 500;
+                line-height: 1.25;
+                letter-spacing: 0.01em;
+                backdrop-filter: blur(8px);
+                white-space: nowrap;
+                z-index: 2;
+            }
+
+            &[data-st-offset^="-"][data-label]::before {
+                left: 20px;
+                right: auto;
+            }
+
+            // Card typography
+            .st-title {
+                color: var(--st-deck-card-text);
+                font-size: 1.45rem;
+                font-weight: 600;
+                letter-spacing: -0.015em;
+            }
+
+            .st-desc {
+                color: var(--st-deck-card-muted);
+            }
+
+            p {
+                color: color-mix(in srgb, var(--st-deck-card-text) 82%, transparent);
+                line-height: 1.65;
+            }
+        }
+    }
+
+    // ── Responsive tuning (tablet & phone) ───────────────────────────────────
+    @media screen and (max-width: 900px) {
+        --st-deck-card-width: 76%;
+
+        & > .st-panels > .st-panel {
+            &[data-st-offset="-2"] {
+                transform: translate(calc(-50% - 28%), -50%) scale(0.82);
+            }
+
+            &[data-st-offset="2"] {
+                transform: translate(calc(-50% + 28%), -50%) scale(0.82);
+            }
+
+            &[data-st-offset="-1"] {
+                transform: translate(calc(-50% - 16%), -50%) scale(0.9);
+            }
+
+            &[data-st-offset="1"] {
+                transform: translate(calc(-50% + 16%), -50%) scale(0.9);
+            }
+        }
+    }
+
+    @media screen and (max-width: $breakpoint-phone) {
+        --st-deck-card-width: 88%;
+
+        & > .st-nav {
+            padding: 8px;
+            gap: 4px;
+
+            .st-nav-item {
+                border-radius: var(--st-radius);
+            }
+        }
+
+        & > .st-panels {
+            padding: 24px 12px;
+            min-height: 260px;
+
+            & > .st-panel {
+                padding: 26px 22px;
+                min-height: 200px;
+
+                &[data-st-offset="-2"],
+                &[data-st-offset="2"] {
+                    opacity: 0;
+                    pointer-events: none;
+                }
+
+                &[data-st-offset="-1"] {
+                    transform: translate(calc(-50% - 10%), -50%) scale(0.92);
+                }
+
+                &[data-st-offset="1"] {
+                    transform: translate(calc(-50% + 10%), -50%) scale(0.92);
+                }
+            }
+        }
+    }
+
+    // ── Vertical layout (stacked vertical card deck) ─────────────────────────
+    &.st-layout-vertical {
+        --st-deck-card-width: 82%;
+
+        & > .st-nav {
+            border-right: var(--st-border-width) solid var(--st-border);
+            border-bottom: none;
+            padding: 14px 12px;
+            gap: 6px;
+            align-items: stretch;
+
+            .st-nav-item {
+                border-radius: var(--st-radius);
+            }
+        }
+
+        & > .st-panels {
+            padding: 46px 24px;
+            min-height: 360px;
+
+            & > .st-panel {
+                min-height: 220px;
+
+                transform: translate(-50%, calc(-50% + 36%)) scale(0.76);
+
+                &[data-st-offset^="-"] {
+                    transform: translate(-50%, calc(-50% - 36%)) scale(0.76);
+                }
+
+                &[data-st-offset="-2"] {
+                    transform: translate(-50%, calc(-50% - 26%)) scale(0.84);
+                }
+
+                &[data-st-offset="2"] {
+                    transform: translate(-50%, calc(-50% + 26%)) scale(0.84);
+                }
+
+                &[data-st-offset="-1"] {
+                    transform: translate(-50%, calc(-50% - 14%)) scale(0.92);
+                }
+
+                &[data-st-offset="1"] {
+                    transform: translate(-50%, calc(-50% + 14%)) scale(0.92);
+                }
+
+                &[data-st-offset="0"] {
+                    transform: translate(-50%, -50%) scale(1);
+                }
+
+                &[data-st-offset^="-"][data-label]::before {
+                    left: auto;
+                    right: 20px;
+                }
+            }
+        }
+
+        @media screen and (max-width: $breakpoint-phone) {
+            & > .st-nav {
+                border-right: none;
+                border-bottom: var(--st-border-width) solid var(--st-border);
+            }
+
+            & > .st-panels {
+                padding: 28px 16px;
+                min-height: 280px;
+            }
+        }
+    }
+}
