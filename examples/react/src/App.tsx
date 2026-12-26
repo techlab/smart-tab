@@ -75,7 +75,7 @@ function isDarkFromPref(pref: string): boolean {
 
 function App() {
     const tab1Ref = useRef<HTMLDivElement>(null);
-    const { tabInfo: tabInfo1, setOptions: setOptions1, reset: reset1, next: next1, prev: prev1 } =
+    const { setOptions: setOptions1, reset: reset1, next: next1, prev: prev1 } =
         useSmartTab(tab1Ref, {
             theme: "basic",
             transition: {
@@ -85,7 +85,7 @@ function App() {
         });
 
     const tab2Ref = useRef<HTMLDivElement>(null);
-    const { tabInfo: tabInfo2, setOptions: setOptions2, reset: reset2, next: next2, prev: prev2 } =
+    const { setOptions: setOptions2, reset: reset2, next: next2, prev: prev2 } =
         useSmartTab(tab2Ref, {
             theme: "elite",
             layout: "vertical",
@@ -283,18 +283,6 @@ function App() {
                         data-theme="basic"
                         data-color="ocean"
                     >
-                        <div className="st-toolbar st-toolbar-top">
-                            <div className="st-toolbar-group">
-                                <span className="st-badge st-badge-primary">
-                                    {tabInfo1.totalTabs > 0 ? `Tab ${tabInfo1.currentTab + 1} of ${tabInfo1.totalTabs}` : ""}
-                                </span>
-                            </div>
-                            <div className="st-toolbar-group">
-                                <button type="button" className="st-btn st-btn-sm st-btn-prev">← Prev</button>
-                                <button type="button" className="st-btn st-btn-sm st-btn-next">Next →</button>
-                            </div>
-                        </div>
-
                         <nav className="st-nav" role="tablist">
                             <a className="st-nav-item" href="#r1-tab-1" role="tab" aria-controls="r1-tab-1">Customer Details</a>
                             <a className="st-nav-item" href="#r1-tab-2" role="tab" aria-controls="r1-tab-2">Product Details</a>
@@ -335,14 +323,6 @@ function App() {
                         data-layout="vertical"
                         data-theme="elite"
                     >
-                        <div className="st-toolbar st-toolbar-top">
-                            <div className="st-toolbar-group">
-                                <span className="st-badge st-badge-info">
-                                    {tabInfo2.totalTabs > 0 ? `Tab ${tabInfo2.currentTab + 1} of ${tabInfo2.totalTabs}` : ""}
-                                </span>
-                            </div>
-                        </div>
-
                         <nav className="st-nav" role="tablist">
                             <a className="st-nav-item" href="#r2-tab-1" role="tab" aria-controls="r2-tab-1">General</a>
                             <a className="st-nav-item" href="#r2-tab-2" role="tab" aria-controls="r2-tab-2">Appearance</a>

@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SmartTab - Demo</title>
-  <meta name="description" content="SmartTab demo — themes, color presets, animations, dark mode, vertical & horizontal layouts">
+  <meta name="description"
+    content="SmartTab demo — themes, color presets, animations, dark mode, vertical & horizontal layouts">
 
   <link href="./css/demo.css" rel="stylesheet" type="text/css" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
@@ -77,19 +78,8 @@
       <div class="section-title">Horizontal Tabs</div>
       <div class="section-desc">Flexible, accessible horizontal tabs with themes, presets, and animations.</div>
 
-      <div id="smarttab-1" class="st" data-layout="horizontal" data-theme="basic" data-initial-tab="0" role="region"
+      <div id="smarttab-1" class="st" data-layout="horizontal" data-initial-tab="0" role="region"
         aria-label="Product Tabs">
-
-        <div class="st-toolbar st-toolbar-top">
-          <div class="st-toolbar-group">
-            <span class="st-badge st-badge-primary" id="tab-info-1"></span>
-          </div>
-          <div class="st-toolbar-group">
-            <button type="button" class="st-btn st-btn-sm st-btn-prev">← Prev</button>
-            <button type="button" class="st-btn st-btn-sm st-btn-next">Next →</button>
-            <button type="button" class="st-btn st-btn-sm st-btn-danger st-btn-reset">Reset</button>
-          </div>
-        </div>
 
         <nav class="st-nav" role="tablist" aria-label="Product details">
           <a class="st-nav-item" href="#st1-panel-1" role="tab" aria-controls="st1-panel-1">Customer Details</a>
@@ -102,22 +92,26 @@
           <section class="st-panel" id="st1-panel-1" role="tabpanel">
             <div class="st-title">Customer Details</div>
             <div class="st-desc">Review and manage customer contact and billing information.</div>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus
+              ante dapibus diam.</p>
           </section>
           <section class="st-panel" id="st1-panel-2" role="tabpanel">
             <div class="st-title">Product Details</div>
             <div class="st-desc">Inspect item specifications, SKUs, and quantities.</div>
-            <p>Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta.</p>
+            <p>Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec
+              tellus sed augue semper porta.</p>
           </section>
           <section class="st-panel" id="st1-panel-3" role="tabpanel">
             <div class="st-title">Shipping Details</div>
             <div class="st-desc">Choose carrier speed and delivery instructions.</div>
-            <p>Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+            <p>Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per
+              conubia nostra.</p>
           </section>
           <section class="st-panel" id="st1-panel-4" role="tabpanel">
             <div class="st-title">Confirm Order</div>
             <div class="st-desc">Final summary before submitting your order.</div>
-            <p>Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam.</p>
+            <p>Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh.
+              Aenean quam.</p>
           </section>
         </div>
       </div>
@@ -129,18 +123,8 @@
       <div class="section-title">Vertical Tabs</div>
       <div class="section-desc">Sidebar navigation layout with sticky tab rail and responsive mobile stacking.</div>
 
-      <div id="smarttab-2" class="st" data-layout="vertical" data-theme="elite" data-initial-tab="0" role="region"
+      <div id="smarttab-2" class="st" data-layout="vertical" data-initial-tab="0" role="region"
         aria-label="Settings Tabs">
-
-        <div class="st-toolbar st-toolbar-top">
-          <div class="st-toolbar-group">
-            <span class="st-badge st-badge-info" id="tab-info-2"></span>
-          </div>
-          <div class="st-toolbar-group">
-            <button type="button" class="st-btn st-btn-sm st-btn-prev">← Prev</button>
-            <button type="button" class="st-btn st-btn-sm st-btn-next">Next →</button>
-          </div>
-        </div>
 
         <nav class="st-nav" role="tablist" aria-label="Settings sections">
           <a class="st-nav-item" href="#st2-panel-1" role="tab" aria-controls="st2-panel-1">General</a>
@@ -174,108 +158,6 @@
       </div>
     </div>
 
-    <!-- SECTION 3 — FOLDERS STACKED DIVIDERS -->
-    <div class="section-block">
-      <div class="section-label">Layout 03</div>
-      <div class="section-title">Folders Theme (Stacked Dividers)</div>
-      <div class="section-desc">Physical file-folder tabs with S-curve ears, custom tab colors, and optional multi-row stacked dividers.</div>
-
-      <div id="smarttab-3" class="st" data-layout="horizontal" data-theme="folders" data-initial-tab="6" data-justified="false"
-        role="region" aria-label="Architecture Movements">
-
-        <nav class="st-nav" role="tablist" aria-label="Architects">
-          <div class="st-nav-row" data-label="Organic &amp; Early Modernism">
-            <a class="st-nav-item" href="#st3-panel-1" role="tab" aria-controls="st3-panel-1" data-folder-color="blue">Frank Lloyd Wright</a>
-            <a class="st-nav-item" href="#st3-panel-2" role="tab" aria-controls="st3-panel-2" data-folder-color="red">Irving Gill</a>
-          </div>
-          <div class="st-nav-row" data-label="Expressive">
-            <a class="st-nav-item" href="#st3-panel-3" role="tab" aria-controls="st3-panel-3" data-folder-color="green">Frank Gehry</a>
-          </div>
-          <div class="st-nav-row" data-label="Monumental Modernism">
-            <a class="st-nav-item" href="#st3-panel-4" role="tab" aria-controls="st3-panel-4" data-folder-color="purple">Louis Kahn</a>
-            <a class="st-nav-item" href="#st3-panel-5" role="tab" aria-controls="st3-panel-5" data-folder-color="yellow">I. M. Pei</a>
-            <a class="st-nav-item" href="#st3-panel-6" role="tab" aria-controls="st3-panel-6" data-folder-color="black">Paul Rudolph</a>
-          </div>
-          <div class="st-nav-row" data-label="Contextual &amp; Transitional Architecture">
-            <a class="st-nav-item" href="#st3-panel-7" role="tab" aria-controls="st3-panel-7" data-folder-color="red">Mary Colter</a>
-            <a class="st-nav-item" href="#st3-panel-8" role="tab" aria-controls="st3-panel-8" data-folder-color="blue">Louis Sullivan</a>
-          </div>
-        </nav>
-
-        <div class="st-panels">
-          <section class="st-panel" id="st3-panel-1" role="tabpanel" data-label="Organic &amp; Early Modernism">
-            <p>Architecture in harmony with humanity and its environment, where form, structure, and natural landscape evolve as a unified organism.</p>
-          </section>
-          <section class="st-panel" id="st3-panel-2" role="tabpanel" data-label="Organic &amp; Early Modernism">
-            <p>Pioneering stripped-down Californian modernism built on monolithic concrete, clean geometric planes, and climate-responsive simplicity.</p>
-          </section>
-          <section class="st-panel" id="st3-panel-3" role="tabpanel" data-label="Expressive">
-            <p>Sculptural, deconstructivist forms that challenge orthogonal geometry through dynamic movement, unexpected materials, and spatial drama.</p>
-          </section>
-          <section class="st-panel" id="st3-panel-4" role="tabpanel" data-label="Monumental Modernism">
-            <p>Poetic use of raw concrete, brick, and natural daylight to shape timeless, monumental spaces grounded in geometric clarity.</p>
-          </section>
-          <section class="st-panel" id="st3-panel-5" role="tabpanel" data-label="Monumental Modernism">
-            <p>Precision geometry in glass, steel, and stone, balancing civic monumentality with crisp light-filled structural elegance.</p>
-          </section>
-          <section class="st-panel" id="st3-panel-6" role="tabpanel" data-label="Monumental Modernism">
-            <p>Bold brutalist compositions marked by interlocking volumes, textured concrete surfaces, and dramatic vertical spatial sequences.</p>
-          </section>
-          <section class="st-panel" id="st3-panel-7" role="tabpanel" data-label="Contextual &amp; Transitional Architecture">
-            <p>Architecture shaped by place, culture, and continuity rather than formal invention alone. Mix of tradition and modernity through local materials, historical reference, and environmental logic that resist the impulse to impose and choose instead to belong. A quiet but foundational thread in the fabric of American architectural identity.</p>
-          </section>
-          <section class="st-panel" id="st3-panel-8" role="tabpanel" data-label="Contextual &amp; Transitional Architecture">
-            <p>Pioneering skyscraper design pairing expressive terracotta ornamentation with honest steel-frame verticality.</p>
-          </section>
-        </div>
-      </div>
-    </div>
-
-    <!-- SECTION 4 — DECK THEME (FANNED CARDS + PAGING) -->
-    <div class="section-block">
-      <div class="section-label">Layout 04</div>
-      <div class="section-title">Deck Theme (Paging Cards)</div>
-      <div class="section-desc">Fanned obsidian card deck with depth scaling, clickable peeking cards, and smooth paging transitions.</div>
-
-      <div id="smarttab-4" class="st" data-layout="horizontal" data-theme="deck" data-initial-tab="1" data-justified="false"
-        role="region" aria-label="Language Deck">
-
-        <nav class="st-nav" role="tablist" aria-label="Languages">
-          <a class="st-nav-item" href="#st4-panel-1" role="tab" aria-controls="st4-panel-1">简体中文</a>
-          <a class="st-nav-item" href="#st4-panel-2" role="tab" aria-controls="st4-panel-2">English</a>
-          <a class="st-nav-item" href="#st4-panel-3" role="tab" aria-controls="st4-panel-3">日本語</a>
-          <a class="st-nav-item" href="#st4-panel-4" role="tab" aria-controls="st4-panel-4">한국어</a>
-        </nav>
-
-        <div class="st-panels">
-          <section class="st-panel" id="st4-panel-1" role="tabpanel" data-label="简体中文">
-            <div style="text-align: center; padding: 36px 12px;">
-              <div class="st-title">嗨，我们今天要构建什么？</div>
-              <div class="st-desc">点击两侧卡片或上方标签，体验丝滑的翻页切换效果。</div>
-            </div>
-          </section>
-          <section class="st-panel" id="st4-panel-2" role="tabpanel" data-label="English">
-            <div style="text-align: center; padding: 36px 12px;">
-              <div class="st-title">Hi, what are we building today?</div>
-              <div class="st-desc">Click any peeking card on the left or right, or use the tabs above to page through the deck.</div>
-            </div>
-          </section>
-          <section class="st-panel" id="st4-panel-3" role="tabpanel" data-label="日本語">
-            <div style="text-align: center; padding: 36px 12px;">
-              <div class="st-title">こんにちは、今日は何を作りましょうか？</div>
-              <div class="st-desc">左右のカードや上のタブをクリックして、ページングアニメーションを確認できます。</div>
-            </div>
-          </section>
-          <section class="st-panel" id="st4-panel-4" role="tabpanel" data-label="한국어">
-            <div style="text-align: center; padding: 36px 12px;">
-              <div class="st-title">안녕하세요, 오늘은 무엇을 만들어 볼까요?</div>
-              <div class="st-desc">양쪽 카드나 상단 탭을 클릭해 부드러운 페이징 전환을 경험해 보세요.</div>
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
-
   </div>
 
   <script type="module">
@@ -299,37 +181,6 @@
         speed: 300,
       },
     });
-
-    window.tab3 = new SmartTab('#smarttab-3', {
-      transition: {
-        effect: 'fade',
-        speed: 250,
-      },
-    });
-
-    window.tab4 = new SmartTab('#smarttab-4', {
-      transition: {
-        effect: 'paging',
-        speed: 450,
-      },
-    });
-
-    function updateTabInfo(tabObj, args, elementId) {
-      const el = document.getElementById(elementId);
-      if (el) {
-        el.textContent = `Tab ${args.tabIndex + 1} of ${tabObj.tabLength}`;
-      }
-    }
-
-    let i = 1;
-    while (typeof window['tab' + i] !== 'undefined') {
-      const tabObj = window['tab' + i];
-      const idx = i;
-      tabObj.on('showTab', (e) => {
-        updateTabInfo(tabObj, e.detail, 'tab-info-' + idx);
-      });
-      i++;
-    }
 
     window.addEventListener('load', () => {
       if (typeof initTabControls === 'function') {

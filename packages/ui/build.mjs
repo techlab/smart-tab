@@ -14,7 +14,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf-8'));
 
 const banner = `/*!
- * SmartTab UI v${pkg.version}
+ * SmartTab v${pkg.version}
  * ${pkg.description}
  * ${pkg.homepage}
  *

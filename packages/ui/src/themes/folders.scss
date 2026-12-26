@@ -32,7 +32,7 @@ $folder-palette: (
     }
 
     // ── Horizontal navigation bar ────────────────────────────────────────────
-    & > .st-nav {
+    &>.st-nav {
         display: flex;
         align-items: flex-end;
         background: transparent;
@@ -93,7 +93,6 @@ $folder-palette: (
             &:hover:not(.disabled):not(.active) {
                 z-index: 4;
                 color: var(--_st-folder-ink);
-                padding-top: 12px;
             }
 
             &:focus-visible {
@@ -163,7 +162,7 @@ $folder-palette: (
                 padding: 0 20px 52px;
                 gap: 4px;
 
-                & + .st-nav-row {
+                &+.st-nav-row {
                     margin-top: -40px;
                 }
 
@@ -171,7 +170,7 @@ $folder-palette: (
                     padding-bottom: 0;
                 }
 
-                & > .st-nav-item {
+                &>.st-nav-item {
                     flex: 0 1 auto !important;
                     z-index: 2;
 
@@ -252,7 +251,7 @@ $folder-palette: (
         }
 
         // Scroll buttons
-        & > .st-nav-scroll-btn {
+        &>.st-nav-scroll-btn {
             background: var(--st-bg);
             color: var(--st-text);
             align-self: stretch;
@@ -260,7 +259,7 @@ $folder-palette: (
     }
 
     // ── Content panels (matched to active tab color) ─────────────────────────
-    & > .st-panels {
+    &>.st-panels {
         --_st-panel-bg: #1455d1;
         --_st-panel-ink: #ffffff;
         --st-surface: var(--_st-panel-bg);
@@ -279,7 +278,7 @@ $folder-palette: (
             min-height: 150px;
         }
 
-        & > .st-panel {
+        &>.st-panel {
             background: transparent;
             color: var(--_st-panel-ink);
 
@@ -310,7 +309,7 @@ $folder-palette: (
         $bg: list.nth($pair, 1);
         $ink: list.nth($pair, 2);
 
-        &:has(.st-nav-item:nth-child(6n+#{$i} of .st-nav-item).active) > .st-panels {
+        &:has(.st-nav-item:nth-child(6n+#{$i} of .st-nav-item).active)>.st-panels {
             --_st-panel-bg: #{$bg};
             --_st-panel-ink: #{$ink};
         }
@@ -321,18 +320,18 @@ $folder-palette: (
         $ink: list.nth($pair, 2);
         $name: list.nth($pair, 3);
 
-        &:has(.st-nav-item.active[data-folder-color="#{$name}"]) > .st-panels {
+        &:has(.st-nav-item.active[data-folder-color="#{$name}"])>.st-panels {
             --_st-panel-bg: #{$bg};
             --_st-panel-ink: #{$ink};
         }
     }
 
-    &:has(.st-nav-item.active.error) > .st-panels {
+    &:has(.st-nav-item.active.error)>.st-panels {
         --_st-panel-bg: var(--st-danger);
         --_st-panel-ink: var(--st-on-status);
     }
 
-    &:has(.st-nav-item.active.warning) > .st-panels {
+    &:has(.st-nav-item.active.warning)>.st-panels {
         --_st-panel-bg: var(--st-warning);
         --_st-panel-ink: var(--st-on-status);
     }
@@ -348,72 +347,158 @@ $folder-palette: (
             6: (#111827, #ffffff),
         );
 
-        & > .st-nav .st-nav-item {
-            @each $i, $pair in $preset-mixes {
-                $bg: list.nth($pair, 1);
-                $ink: list.nth($pair, 2);
-
-                &:nth-child(6n+#{$i} of .st-nav-item) {
-                    --_st-folder-bg: #{$bg};
-                    --_st-folder-ink: #{$ink};
-                }
-            }
-
-            &.error {
-                --_st-folder-bg: var(--st-danger);
-                --_st-folder-ink: var(--st-on-status);
-            }
-
-            &.warning {
-                --_st-folder-bg: var(--st-warning);
-                --_st-folder-ink: var(--st-on-status);
-            }
-        }
-
-        & > .st-nav .st-nav-row {
-            @each $i, $pair in $preset-mixes {
-                $bg: list.nth($pair, 1);
-                $ink: list.nth($pair, 2);
-
-                &:has(> .st-nav-item:first-child:nth-child(6n+#{$i} of .st-nav-item)),
-                &:has(> .st-nav-item:nth-child(6n+#{$i} of .st-nav-item).active) {
-                    --_st-row-bg: #{$bg};
-                    --_st-row-ink: #{$ink};
-                }
-            }
-        }
-
+    &>.st-nav .st-nav-item {
         @each $i, $pair in $preset-mixes {
             $bg: list.nth($pair, 1);
             $ink: list.nth($pair, 2);
 
-            &:has(.st-nav-item:nth-child(6n+#{$i} of .st-nav-item).active) > .st-panels {
-                --_st-panel-bg: #{$bg};
-                --_st-panel-ink: #{$ink};
+            &:nth-child(6n+#{$i} of .st-nav-item) {
+                --_st-folder-bg: #{$bg};
+                --_st-folder-ink: #{$ink};
             }
         }
 
-        &:has(.st-nav-item.active.error) > .st-panels {
-            --_st-panel-bg: var(--st-danger);
-            --_st-panel-ink: var(--st-on-status);
+        &.error {
+            --_st-folder-bg: var(--st-danger);
+            --_st-folder-ink: var(--st-on-status);
         }
 
-        &:has(.st-nav-item.active.warning) > .st-panels {
-            --_st-panel-bg: var(--st-warning);
-            --_st-panel-ink: var(--st-on-status);
+        &.warning {
+            --_st-folder-bg: var(--st-warning);
+            --_st-folder-ink: var(--st-on-status);
         }
     }
 
-    // ── Phone breakpoint (stacked horizontal nav) ────────────────────────────
-    @media screen and (max-width: $breakpoint-phone) {
-        & > .st-nav {
+    &>.st-nav .st-nav-row {
+        @each $i, $pair in $preset-mixes {
+            $bg: list.nth($pair, 1);
+            $ink: list.nth($pair, 2);
+
+            &:has(> .st-nav-item:first-child:nth-child(6n+#{$i} of .st-nav-item)),
+            &:has(> .st-nav-item:nth-child(6n+#{$i} of .st-nav-item).active) {
+                --_st-row-bg: #{$bg};
+                --_st-row-ink: #{$ink};
+            }
+        }
+    }
+
+    @each $i, $pair in $preset-mixes {
+        $bg: list.nth($pair, 1);
+        $ink: list.nth($pair, 2);
+
+        &:has(.st-nav-item:nth-child(6n+#{$i} of .st-nav-item).active)>.st-panels {
+            --_st-panel-bg: #{$bg};
+            --_st-panel-ink: #{$ink};
+        }
+    }
+
+    &:has(.st-nav-item.active.error)>.st-panels {
+        --_st-panel-bg: var(--st-danger);
+        --_st-panel-ink: var(--st-on-status);
+    }
+
+    &:has(.st-nav-item.active.warning)>.st-panels {
+        --_st-panel-bg: var(--st-warning);
+        --_st-panel-ink: var(--st-on-status);
+    }
+}
+
+// ── Phone breakpoint (stacked horizontal nav) ────────────────────────────
+@media screen and (max-width: $breakpoint-phone) {
+    &>.st-nav {
+        padding: 0;
+        gap: 0;
+
+        .st-nav-item {
+            margin: 0;
+            border-radius: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+
+            &::before,
+            &::after {
+                display: none;
+            }
+
+            &:hover:not(.disabled):not(.active) {
+                padding-top: 10px;
+            }
+        }
+
+        &:has(> .st-nav-row) {
+            padding: 0;
+
+            .st-nav-row {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 0;
+                gap: 0;
+
+                &+.st-nav-row {
+                    margin-top: 0;
+                }
+
+                &::after {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    &>.st-panels {
+        border-radius: 0 0 var(--st-radius) var(--st-radius);
+    }
+}
+
+// ── Vertical layout ──────────────────────────────────────────────────────
+&.st-layout-vertical {
+    &>.st-nav {
+        border-right: none;
+        border-bottom: none;
+        padding: 16px 0 16px 10px;
+        gap: 20px;
+        align-items: stretch;
+        overflow: visible;
+
+        .st-nav-item {
+            margin: 0;
+            padding: 12px 20px;
+            border-radius: 14px 0 0 14px;
+            min-height: 42px;
+            justify-content: flex-start;
+
+            &::before,
+            &::after {
+                left: auto;
+                right: 0;
+                width: 8px;
+                height: 8px;
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+
+            &::before {
+                top: -8px;
+                bottom: auto;
+                background: radial-gradient(circle at 0 0, transparent 8px, var(--_st-folder-bg) 8.5px);
+            }
+
+            &::after {
+                top: auto;
+                bottom: -8px;
+                background: radial-gradient(circle at 0 100%, transparent 8px, var(--_st-folder-bg) 8.5px);
+            }
+
+            &:hover:not(.disabled):not(.active) {
+                padding-top: 12px;
+            }
+        }
+
+        @media screen and (max-width: $breakpoint-phone) {
             padding: 0;
             gap: 0;
 
             .st-nav-item {
-                margin: 0;
                 border-radius: 0;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 
                 &::before,
                 &::after {
@@ -421,107 +506,20 @@ $folder-palette: (
                 }
 
                 &:hover:not(.disabled):not(.active) {
-                    padding-top: 10px;
-                }
-            }
-
-            &:has(> .st-nav-row) {
-                padding: 0;
-
-                .st-nav-row {
-                    flex-direction: column;
-                    align-items: stretch;
-                    padding: 0;
-                    gap: 0;
-
-                    & + .st-nav-row {
-                        margin-top: 0;
-                    }
-
-                    &::after {
-                        display: none;
-                    }
+                    padding-left: 20px;
                 }
             }
         }
+    }
 
-        & > .st-panels {
+    &>.st-panels {
+        border-radius: 4px var(--st-radius) var(--st-radius) 4px;
+        min-height: 100%;
+
+        @media screen and (max-width: $breakpoint-phone) {
             border-radius: 0 0 var(--st-radius) var(--st-radius);
+            min-height: 120px;
         }
     }
-
-    // ── Vertical layout ──────────────────────────────────────────────────────
-    &.st-layout-vertical {
-        & > .st-nav {
-            border-right: none;
-            border-bottom: none;
-            padding: 16px 0 16px 10px;
-            gap: 20px;
-            align-items: stretch;
-            overflow: visible;
-
-            .st-nav-item {
-                margin: 0;
-                padding: 12px 20px;
-                border-radius: 14px 0 0 14px;
-                min-height: 42px;
-                justify-content: flex-start;
-
-                &::before,
-                &::after {
-                    left: auto;
-                    right: 0;
-                    width: 8px;
-                    height: 8px;
-                    -webkit-mask-image: none;
-                    mask-image: none;
-                }
-
-                &::before {
-                    top: -8px;
-                    bottom: auto;
-                    background: radial-gradient(circle at 0 0, transparent 8px, var(--_st-folder-bg) 8.5px);
-                }
-
-                &::after {
-                    top: auto;
-                    bottom: -8px;
-                    background: radial-gradient(circle at 0 100%, transparent 8px, var(--_st-folder-bg) 8.5px);
-                }
-
-                &:hover:not(.disabled):not(.active) {
-                    padding-top: 12px;
-                    padding-left: 24px;
-                }
-            }
-
-            @media screen and (max-width: $breakpoint-phone) {
-                padding: 0;
-                gap: 0;
-
-                .st-nav-item {
-                    border-radius: 0;
-
-                    &::before,
-                    &::after {
-                        display: none;
-                    }
-
-                    &:hover:not(.disabled):not(.active) {
-                        padding-left: 20px;
-                    }
-                }
-            }
-        }
-
-        & > .st-panels {
-            border-radius: 4px var(--st-radius) var(--st-radius) 4px;
-            min-height: 100%;
-
-            @media screen and (max-width: $breakpoint-phone) {
-                border-radius: 0 0 var(--st-radius) var(--st-radius);
-                min-height: 120px;
-            }
-        }
-    }
+}
 }

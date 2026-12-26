@@ -101,18 +101,6 @@
         data-theme="basic"
         data-color="ocean"
       >
-        <div class="st-toolbar st-toolbar-top">
-          <div class="st-toolbar-group">
-            <span class="st-badge st-badge-primary">
-              {{ tabInfo1.totalTabs > 0 ? `Tab ${tabInfo1.currentTab + 1} of ${tabInfo1.totalTabs}` : '' }}
-            </span>
-          </div>
-          <div class="st-toolbar-group">
-            <button type="button" class="st-btn st-btn-sm st-btn-prev">← Prev</button>
-            <button type="button" class="st-btn st-btn-sm st-btn-next">Next →</button>
-          </div>
-        </div>
-
         <nav class="st-nav" role="tablist">
           <a class="st-nav-item" href="#v1-tab-1" role="tab" aria-controls="v1-tab-1">Customer Details</a>
           <a class="st-nav-item" href="#v1-tab-2" role="tab" aria-controls="v1-tab-2">Product Details</a>
@@ -153,14 +141,6 @@
         data-layout="vertical"
         data-theme="elite"
       >
-        <div class="st-toolbar st-toolbar-top">
-          <div class="st-toolbar-group">
-            <span class="st-badge st-badge-info">
-              {{ tabInfo2.totalTabs > 0 ? `Tab ${tabInfo2.currentTab + 1} of ${tabInfo2.totalTabs}` : '' }}
-            </span>
-          </div>
-        </div>
-
         <nav class="st-nav" role="tablist">
           <a class="st-nav-item" href="#v2-tab-1" role="tab" aria-controls="v2-tab-1">General</a>
           <a class="st-nav-item" href="#v2-tab-2" role="tab" aria-controls="v2-tab-2">Appearance</a>
@@ -268,7 +248,6 @@ function isDarkFromPref(pref: string): boolean {
 
 const tab1Ref = ref<HTMLElement | null>(null);
 const {
-  tabInfo: tabInfo1,
   setOptions: setOptions1,
   next: next1,
   prev: prev1,
@@ -280,7 +259,6 @@ const {
 
 const tab2Ref = ref<HTMLElement | null>(null);
 const {
-  tabInfo: tabInfo2,
   setOptions: setOptions2,
   reset: reset2,
 } = useSmartTab(tab2Ref, {
